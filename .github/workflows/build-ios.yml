@@ -1,0 +1,51 @@
+name: Build iOS IPA
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'mva_market_ios_project.b64.txt'
+      - '.github/workflows/build-ios.yml'
+permissions:
+  contents: write
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack iOS project
+        run: |
+          python3 -c "import base64, zipfile; open('ios.zip','wb').write(base64.b64decode(open('mva_market_ios_project.b64.txt','rb').read())); zipfile.ZipFile('ios.zip').extractall('ios_project')"
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        working-directory: ios_project
+        run: xcodegen generate
+      - name: Build unsigned iOS app
+        working-directory: ios_project
+        run: |
+          xcodebuild \
+            -project MVAMarket.xcodeproj \
+            -scheme MVAMarket \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+      - name: Package IPA
+        working-directory: ios_project
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/MVAMarket.app Payload/
+          zip -r -y ../MVA-Market-iOS.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mva-market-ios-ipa
+          path: MVA-Market-iOS.ipa
+      - name: Publish iOS IPA to Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create v1.0.0 MVA-Market-iOS.ipa --title "MVA Market v1.0" --notes "Готовый IPA-файл MVA Market для iOS" || gh release upload v1.0.0 MVA-Market-iOS.ipa --clobber
