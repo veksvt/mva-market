@@ -3,13 +3,17 @@ on:
   workflow_dispatch:
   push:
     branches: [ main ]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Unpack Android project
-        run: unzip -o mva_market_android_project.zip -d project
+        run: |
+          base64 -d mva_market_android_project.b64.txt > mva_market_android_project.zip
+          unzip -o mva_market_android_project.zip -d project
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -24,3 +28,9 @@ jobs:
         with:
           name: mva-market-apk
           path: project/app/build/outputs/apk/debug/app-debug.apk
+      - name: Publish APK Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp project/app/build/outputs/apk/debug/app-debug.apk MVA-Market-v1.0.apk
+          gh release create v1.0.0 MVA-Market-v1.0.apk --title "MVA Market v1.0" --notes "Готовый APK-файл MVA Market для Android" || gh release upload v1.0.0 MVA-Market-v1.0.apk --clobber
