@@ -156,6 +156,13 @@
       main { padding-bottom: 5.25rem !important; }
       #toast-container { top: 3.5rem !important; right: 0.75rem !important; left: 0.75rem !important; max-width: none !important; }
     }
+
+    /* v5.0.0 Premium Trading Terminal: instant paint & 60fps card rendering */
+    html, body { background-color: #080A0F; color: #ECEEF2; }
+    .deal-card-v5 { content-visibility: auto; contain-intrinsic-size: 290px; }
+    .preset-chip-v5 { transition: all .15s ease; }
+    .preset-chip-v5.active { background: rgba(16,185,129,0.16); color: #34D399; border-color: rgba(16,185,129,0.45); }
+    .entry-pill-v5.active { background: rgba(16,185,129,0.22); color: #6EE7B7; border-color: rgba(16,185,129,0.5); }
   </style>
   <meta name="theme-color" content="#0A0C10" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -237,71 +244,56 @@
         </div>
       </div>
 
-      <!-- Навигация -->
+      <!-- Навигация (v4.2.0: 4 чистых раздела) -->
       <nav aria-label="Разделы приложения" class="space-y-0.5">
         <button type="button" data-tab="deals" class="tab-btn active w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-[13px] font-medium cursor-pointer">
           <span class="inline-flex items-center gap-2.5 truncate">
             <i data-lucide="flame" class="w-4 h-4 shrink-0 opacity-85"></i>
-            <span class="truncate">Лучшие предложения</span>
+            <span class="truncate">Сделки</span>
           </span>
           <span id="deals-tab-badge" class="px-1.5 py-0.5 rounded-md bg-white/[0.08] text-[#ECEEF2] text-[10px] font-semibold tabular-nums shrink-0">0</span>
         </button>
 
-        <button type="button" data-tab="planner" class="tab-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] font-medium cursor-pointer">
-          <i data-lucide="pie-chart" class="w-4 h-4 shrink-0 opacity-85"></i>
-          <span class="truncate">Автоподбор портфеля</span>
-        </button>
-
         <button type="button" data-tab="inventory" class="tab-btn w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-[13px] font-medium cursor-pointer">
           <span class="inline-flex items-center gap-2.5 truncate">
-            <i data-lucide="backpack" class="w-4 h-4 shrink-0 opacity-85"></i>
-            <span class="truncate">Инвентарь Steam</span>
+            <i data-lucide="briefcase" class="w-4 h-4 shrink-0 opacity-85"></i>
+            <span class="truncate">Портфель</span>
           </span>
           <span id="inv-tab-badge" class="px-1.5 py-0.5 rounded-md bg-white/[0.06] text-[#949BA8] text-[10px] font-semibold tabular-nums shrink-0">0</span>
         </button>
 
-        <button type="button" data-tab="screener" class="tab-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] font-medium cursor-pointer">
-          <i data-lucide="sliders-horizontal" class="w-4 h-4 shrink-0 opacity-85"></i>
-          <span class="truncate">Подбор и оценка</span>
-        </button>
-
         <button type="button" data-tab="overview" class="tab-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] font-medium cursor-pointer">
           <i data-lucide="line-chart" class="w-4 h-4 shrink-0 opacity-85"></i>
-          <span class="truncate">Обзор рынка</span>
+          <span class="truncate">Рынок</span>
         </button>
 
         <button type="button" data-tab="alerts" class="tab-btn w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-[13px] font-medium cursor-pointer">
           <span class="inline-flex items-center gap-2.5 truncate">
             <i data-lucide="bell" class="w-4 h-4 shrink-0 opacity-85"></i>
-            <span class="truncate">Уведомления</span>
+            <span class="truncate">Сигналы</span>
           </span>
           <span id="header-alert-badge" class="px-1.5 py-0.5 rounded-md bg-white/[0.06] text-[#949BA8] text-[10px] font-semibold tabular-nums shrink-0">0</span>
         </button>
       </nav>
 
-      <!-- Профиль Steam -->
+      <!-- Профиль и настройки (v4.2.0) -->
       <div class="border-t border-white/[0.06] pt-3.5 space-y-2">
-        <button id="btn-steam-auth" type="button" class="btn-ghost w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-medium cursor-pointer">
-          <i data-lucide="user-plus" class="w-3.5 h-3.5 text-[#949BA8]"></i>
-          <span id="steam-auth-label">Подключить Steam</span>
+        <button id="btn-open-settings-sidebar" type="button" class="btn-ghost w-full inline-flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs font-medium cursor-pointer">
+          <span class="inline-flex items-center gap-2 truncate">
+            <i data-lucide="settings" class="w-3.5 h-3.5 text-[#949BA8] shrink-0"></i>
+            <span class="truncate">Настройки и синхр.</span>
+          </span>
+          <span class="text-[10px] text-[#626A78]">QR · Steam</span>
         </button>
-
+        <button id="btn-steam-auth" type="button" class="hidden"></button>
         <div id="header-steam-connected" class="hidden space-y-1.5">
           <button id="btn-header-profile" type="button" class="btn-ghost w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-xs font-medium cursor-pointer">
             <img id="header-steam-avatar" src="" alt="" class="hidden w-5 h-5 rounded-full object-cover shrink-0" />
             <i id="header-steam-icon" data-lucide="user-check" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
             <span id="header-steam-nick" class="truncate text-left text-[#ECEEF2]"></span>
           </button>
-          <div class="grid grid-cols-2 gap-1.5">
-            <button id="btn-header-add-account" type="button" class="btn-ghost inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-[11px] font-medium cursor-pointer">
-              <i data-lucide="plus" class="w-3 h-3"></i>
-              <span>Ещё</span>
-            </button>
-            <button id="btn-header-switch-account" type="button" class="btn-ghost inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-[11px] font-medium cursor-pointer">
-              <i data-lucide="repeat" class="w-3 h-3"></i>
-              <span>Сменить</span>
-            </button>
-          </div>
+          <button id="btn-header-add-account" type="button" class="hidden"></button>
+          <button id="btn-header-switch-account" type="button" class="hidden"></button>
         </div>
       </div>
     </div>
@@ -313,14 +305,11 @@
         <span id="sync-btn-label">Найти и обновить</span>
       </button>
 
-      <div class="grid grid-cols-2 gap-1.5">
-        <button id="btn-simulate-tick" type="button" class="btn-ghost inline-flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-medium cursor-pointer">
-          <i data-lucide="activity" class="w-3 h-3 text-[#949BA8]"></i>
-          <span>Шаг рынка</span>
-        </button>
-        <button id="btn-sound-toggle" type="button" title="Звук уведомлений" class="btn-ghost inline-flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-medium cursor-pointer">
+      <button id="btn-simulate-tick" type="button" class="hidden" aria-hidden="true"></button>
+      <div class="grid grid-cols-1 gap-1.5">
+        <button id="btn-sound-toggle" type="button" title="Звук уведомлений" class="btn-ghost w-full inline-flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-medium cursor-pointer">
           <i id="sound-icon" data-lucide="volume-2" class="w-3 h-3"></i>
-          <span>Звук</span>
+          <span>Звук уведомлений</span>
         </button>
       </div>
 
@@ -341,7 +330,7 @@
       </div>
 
       <div class="flex items-center justify-between gap-1.5 pt-2 border-t border-white/[0.05]">
-        <span id="sidebar-version-badge" class="px-1.5 py-0.5 rounded bg-white/[0.04] text-[10px] font-mono text-[#949BA8] tabular-nums">v4.1.0</span>
+        <span id="sidebar-version-badge" class="px-1.5 py-0.5 rounded bg-emerald-500/10 text-[10px] font-mono text-emerald-300 border border-emerald-500/20 tabular-nums">v5.0.0</span>
         <button id="btn-sidebar-check-update" type="button" class="inline-flex items-center gap-1 px-2 py-1 rounded-md hover:bg-white/[0.06] text-[11px] text-emerald-400 hover:text-emerald-300 font-medium transition cursor-pointer" title="Проверить и скачать обновление MVA Market">
           <i data-lucide="download" class="w-3 h-3"></i>
           <span>Обновления</span>
@@ -471,56 +460,98 @@
         </div>
       </div>
 
-      <!-- Минималистичная панель фильтров -->
-      <div class="glass-card rounded-xl p-3 flex flex-wrap items-center gap-2">
-        <div class="relative flex-1 min-w-[180px] sm:max-w-[240px]">
-          <i data-lucide="search" class="w-3.5 h-3.5 text-[#626A78] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-          <input id="deals-search" type="text" placeholder="Поиск актива..." class="field-control w-full pl-8 pr-3 py-1.5 rounded-lg text-xs text-[#ECEEF2] placeholder-[#525A68]" />
+      <!-- Умный сигнал «Пора продавать» по твоему портфелю (v5.0.0) -->
+      <div id="v5-sell-now-banner" class="hidden glass-card rounded-xl p-3 sm:p-3.5 border border-emerald-500/35 bg-emerald-500/[0.06] space-y-2">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2 text-xs font-semibold text-emerald-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="v5-sell-now-title">Пора продавать — разблокированные позиции в плюсе</span>
+          </div>
+          <span class="text-[11px] text-emerald-400/80">4 площадки · чистыми после комиссий</span>
         </div>
+        <div id="v5-sell-now-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2"></div>
+      </div>
 
-        <select id="deals-category-filter" class="field-control px-2.5 py-1.5 rounded-lg text-xs">
-          <option value="all">Все категории</option>
-          <option value="case_rare">Кейсы (редкий / снятый)</option>
-          <option value="sticker_capsule">Турнирные капсулы</option>
-          <option value="collection_discontinued">Снятые коллекции</option>
-          <option value="covert_fuel">Тайное (контракты)</option>
-          <option value="liquid_play">Ликвидные скины</option>
-        </select>
+      <!-- 4 быстрых пресета стратегий в 1 клик (v5.0.0) -->
+      <div id="deals-strategy-presets" class="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
+        <button type="button" data-preset="all" class="preset-chip-v5 active shrink-0 px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08] text-xs font-medium text-[#C9CFD9] hover:text-[#ECEEF2] cursor-pointer">Все сделки</button>
+        <button type="button" data-preset="fast_flip" class="preset-chip-v5 shrink-0 px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08] text-xs font-medium text-[#C9CFD9] hover:text-[#ECEEF2] cursor-pointer">⚡ Быстрый флип (24ч–7д)</button>
+        <button type="button" data-preset="arbitrage" class="preset-chip-v5 shrink-0 px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08] text-xs font-medium text-[#C9CFD9] hover:text-[#ECEEF2] cursor-pointer">🛡️ Чистый арбитраж</button>
+        <button type="button" data-preset="deep_dip" class="preset-chip-v5 shrink-0 px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08] text-xs font-medium text-[#C9CFD9] hover:text-[#ECEEF2] cursor-pointer">🔥 Глубокие просадки</button>
+        <button type="button" data-preset="my_budget" class="preset-chip-v5 shrink-0 px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08] text-xs font-medium text-[#C9CFD9] hover:text-[#ECEEF2] cursor-pointer">💎 Под мой бюджет</button>
+      </div>
 
-        <select id="deals-horizon-filter" class="field-control px-2.5 py-1.5 rounded-lg text-xs text-emerald-400 font-medium border-emerald-500/25">
-          <option value="all" selected>Срок: от 1 суток — ∞</option>
-          <option value="24h">Рост уже через сутки (24ч)</option>
-          <option value="7d">Через 7 дней (неделя)</option>
-          <option value="30d">Через 30 дней (месяц)</option>
-          <option value="1y">Долгосрок (1 год — ∞)</option>
-        </select>
+      <!-- Минималистичная панель фильтров (v4.2.0: Избранное, Карточки/Таблица, мобильный дровер фильтров) -->
+      <div class="glass-card rounded-xl p-2.5 sm:p-3 space-y-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative flex-1 min-w-[150px] sm:max-w-[240px]">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-[#626A78] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="deals-search" type="text" placeholder="Поиск среди 570+ скинов..." class="field-control w-full pl-8 pr-3 py-1.5 rounded-lg text-xs text-[#ECEEF2] placeholder-[#525A68]" />
+          </div>
 
-        <select id="deals-market-filter" class="field-control px-2.5 py-1.5 rounded-lg text-xs">
-          <option value="all">Все площадки</option>
-          <option value="CSGOMARKET (CSGTM)">CSGOMARKET (CSGTM)</option>
-          <option value="Lis-Skins">Lis-Skins</option>
-          <option value="CS.MONEY">CS.MONEY</option>
-          <option value="Steam">Steam</option>
-        </select>
+          <button id="btn-deals-watchlist-filter" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-[#C9CFD9] border border-white/[0.08] text-xs font-medium transition cursor-pointer" title="Показать только избранные скины">
+            <span class="text-amber-400">★</span>
+            <span>Избранное</span>
+            <span id="deals-watchlist-count" class="px-1.5 py-0.2 rounded bg-white/[0.08] text-[10px] tabular-nums">0</span>
+          </button>
 
-        <select id="deals-discount-filter" class="field-control px-2.5 py-1.5 rounded-lg text-xs">
-          <option value="net100" selected>От 100% чистыми/год</option>
-          <option value="net150">От 150% чистыми/год (топ-рост)</option>
-          <option value="net200">От 200% чистыми/год (максимум)</option>
-          <option value="0">Все предложения</option>
-          <option value="15">Скидка от 15% к Steam</option>
-          <option value="22">Скидка от 22% к Steam</option>
-          <option value="28">Скидка от 28% к Steam</option>
-        </select>
+          <div class="inline-flex items-center rounded-lg bg-[#0D1016] border border-white/[0.08] p-0.5" title="Режим отображения списка сделок">
+            <button id="btn-deals-view-cards" type="button" class="px-2 py-1 rounded-md text-[11px] font-medium bg-white/[0.12] text-[#ECEEF2] transition cursor-pointer">▦ Карточки</button>
+            <button id="btn-deals-view-table" type="button" class="px-2 py-1 rounded-md text-[11px] font-medium text-[#8F97A5] hover:text-[#ECEEF2] transition cursor-pointer">☰ Таблица</button>
+          </div>
 
-        <select id="deals-sort" class="field-control px-2.5 py-1.5 rounded-lg text-xs">
-          <option value="deal_rank">По потенциалу (1 сут — ∞)</option>
-          <option value="net_annual" selected>По макс. % чистыми/год</option>
-          <option value="velocity">По скорости денег ($/день на $100)</option>
-          <option value="discount">По скидке к Steam</option>
-          <option value="score">По рейтингу роста</option>
-          <option value="price_asc">Сначала дешевле</option>
-        </select>
+          <button id="btn-mobile-filters-toggle" type="button" class="md:hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.09] text-[#ECEEF2] border border-white/[0.10] text-xs font-medium transition cursor-pointer">
+            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-emerald-400"></i>
+            <span>Фильтры</span>
+            <span id="mobile-filters-badge" class="px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-semibold tabular-nums">2</span>
+          </button>
+
+          <div id="deals-filters-drawer" class="hidden md:flex flex-wrap items-center gap-2 w-full md:w-auto pt-1 md:pt-0 border-t border-white/[0.06] md:border-0">
+            <select id="deals-category-filter" class="field-control px-2.5 py-1.5 rounded-lg text-xs flex-1 md:flex-none">
+              <option value="all">Все категории</option>
+              <option value="case_rare">Кейсы (редкий / снятый)</option>
+              <option value="sticker_capsule">Турнирные капсулы</option>
+              <option value="collection_discontinued">Снятые коллекции</option>
+              <option value="covert_fuel">Тайное (контракты)</option>
+              <option value="liquid_play">Ликвидные скины</option>
+            </select>
+
+            <select id="deals-horizon-filter" class="field-control px-2.5 py-1.5 rounded-lg text-xs text-emerald-400 font-medium border-emerald-500/25 flex-1 md:flex-none">
+              <option value="all" selected>Срок: от 1 суток — ∞</option>
+              <option value="24h">Рост уже через сутки (24ч)</option>
+              <option value="7d">Через 7 дней (неделя)</option>
+              <option value="30d">Через 30 дней (месяц)</option>
+              <option value="1y">Долгосрок (1 год — ∞)</option>
+            </select>
+
+            <select id="deals-market-filter" class="field-control px-2.5 py-1.5 rounded-lg text-xs flex-1 md:flex-none">
+              <option value="all">Все площадки</option>
+              <option value="CSGOMARKET (CSGTM)">CSGOMARKET (CSGTM)</option>
+              <option value="Lis-Skins">Lis-Skins</option>
+              <option value="CS.MONEY">CS.MONEY</option>
+              <option value="Steam">Steam</option>
+            </select>
+
+            <select id="deals-discount-filter" class="field-control px-2.5 py-1.5 rounded-lg text-xs flex-1 md:flex-none">
+              <option value="net100" selected>От 100% чистыми/год</option>
+              <option value="net150">От 150% чистыми/год (топ-рост)</option>
+              <option value="net200">От 200% чистыми/год (максимум)</option>
+              <option value="0">Все предложения</option>
+              <option value="15">Скидка от 15% к Steam</option>
+              <option value="22">Скидка от 22% к Steam</option>
+              <option value="28">Скидка от 28% к Steam</option>
+            </select>
+
+            <select id="deals-sort" class="field-control px-2.5 py-1.5 rounded-lg text-xs flex-1 md:flex-none">
+              <option value="deal_rank">По потенциалу (1 сут — ∞)</option>
+              <option value="net_annual" selected>По макс. % чистыми/год</option>
+              <option value="velocity">По скорости денег ($/день на $100)</option>
+              <option value="discount">По скидке к Steam</option>
+              <option value="score">По рейтингу роста</option>
+              <option value="price_asc">Сначала дешевле</option>
+            </select>
+          </div>
+        </div>
       </div>
 
       <!-- Pro-инструменты: Арбитраж 4 площадок и Пополнение Steam в плюс -->
@@ -556,6 +587,15 @@
                 <i data-lucide="flame" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
                 <span>Сканер просадок</span>
               </button>
+              <button id="btn-open-planner-mode" type="button" class="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg bg-transparent hover:bg-white/[0.06] text-[#C9CFD9] border border-transparent text-xs font-medium text-left transition cursor-pointer">
+                <i data-lucide="pie-chart" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
+                <span>Автоподбор под бюджет</span>
+              </button>
+              <button id="btn-open-screener-mode" type="button" class="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg bg-transparent hover:bg-white/[0.06] text-[#C9CFD9] border border-transparent text-xs font-medium text-left transition cursor-pointer">
+                <i data-lucide="table-2" class="w-3.5 h-3.5 text-sky-400 shrink-0"></i>
+                <span>Детальная оценка (Скринер)</span>
+              </button>
+              <div class="my-1 border-t border-white/[0.06]"></div>
               <button id="btn-toggle-tradeup" type="button" class="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg bg-transparent hover:bg-white/[0.06] text-[#C9CFD9] border border-transparent text-xs font-medium text-left transition cursor-pointer">
                 <i data-lucide="flame" class="w-3.5 h-3.5 text-orange-400 shrink-0"></i>
                 <span>Крафты CS2 (Trade-Up)</span>
@@ -882,6 +922,9 @@
 
       <!-- Сетка карточек предложений -->
       <div id="deals-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-3.5"></div>
+      <div id="deals-pagination-wrap" class="hidden flex items-center justify-center pt-1">
+        <button id="btn-deals-load-more" type="button" class="btn-ghost px-5 py-2.5 rounded-xl text-xs font-medium text-[#ECEEF2] border border-white/[0.10] hover:border-emerald-500/40 cursor-pointer">Показать ещё</button>
+      </div>
     </section>
 
     <!-- ВКЛАДКА 2: АВТОПОДБОР ПОРТФЕЛЯ -->
@@ -1076,61 +1119,25 @@
         </div>
 
         <div class="flex items-center gap-2 flex-wrap">
-          <button id="btn-inv-budget-picker" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/25 text-xs font-medium transition cursor-pointer">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-            <span>Подобрать под бюджет</span>
-          </button>
           <button id="btn-toggle-v4-capital" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-violet-500/15 hover:bg-violet-500/25 text-violet-300 border border-violet-500/25 text-xs font-medium transition cursor-pointer">
             <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
             <span>Капитал и кошельки</span>
-          </button>
-          <div class="relative">
-            <button id="btn-inv-sync-menu" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/[0.05] hover:bg-white/[0.09] text-[#ECEEF2] border border-white/[0.08] text-xs font-medium transition cursor-pointer">
-              <i data-lucide="qr-code" class="w-3.5 h-3.5 text-amber-400"></i>
-              <span>Синхронизация и импорт ▾</span>
-            </button>
-            <div id="inv-sync-dropdown" class="hidden absolute right-0 mt-1.5 w-56 rounded-xl bg-[#11151E] border border-white/[0.10] shadow-2xl p-1.5 z-40 space-y-0.5">
-              <button id="btn-toggle-v4-qr" type="button" class="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg hover:bg-white/[0.06] text-[#ECEEF2] text-xs text-left transition cursor-pointer">
-                <i data-lucide="qr-code" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
-                <span>QR-вход (ПК ↔ Телефон)</span>
-              </button>
-              <button id="btn-toggle-v3-inv-hub" type="button" class="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg hover:bg-white/[0.06] text-[#ECEEF2] text-xs text-left transition cursor-pointer">
-                <i data-lucide="download-cloud" class="w-3.5 h-3.5 text-sky-400 shrink-0"></i>
-                <span>Импорт SteamID64 и Стеки</span>
-              </button>
-            </div>
-          </div>
-          <button id="btn-inv-connect" type="button" class="btn-primary px-3.5 py-2 rounded-lg text-xs cursor-pointer">
-            Подключить аккаунт Steam
           </button>
           <button id="btn-inv-refresh" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/25 text-xs font-medium transition cursor-pointer">
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
             <span id="inv-refresh-label">Обновить инвентарь</span>
           </button>
-          <button id="btn-inv-add-more" type="button" class="hidden btn-primary inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs cursor-pointer">
-            <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
-            <span>Добавить ещё</span>
+          <button id="btn-open-settings-inv" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/[0.05] hover:bg-white/[0.09] text-[#ECEEF2] border border-white/[0.08] text-xs font-medium transition cursor-pointer">
+            <i data-lucide="settings" class="w-3.5 h-3.5 text-amber-400"></i>
+            <span>Настройки и синхр.</span>
           </button>
-          <button id="btn-inv-switch" type="button" class="hidden btn-ghost inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium cursor-pointer">
-            <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
-            <span>Сменить</span>
-          </button>
-          <div class="inline-flex items-center rounded-lg bg-[#11141B] border border-white/[0.07] p-0.5">
-            <button id="btn-inv-export-json" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md hover:bg-white/[0.06] text-[#949BA8] hover:text-[#ECEEF2] text-xs font-medium transition cursor-pointer" title="Сохранить бэкап для переноса между Windows и Android">
-              <i data-lucide="download" class="w-3.5 h-3.5"></i>
-              <span>Бэкап</span>
-            </button>
-            <span class="w-px h-4 bg-white/[0.08]"></span>
-            <button id="btn-inv-import-json" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md hover:bg-white/[0.06] text-[#949BA8] hover:text-[#ECEEF2] text-xs font-medium transition cursor-pointer" title="Загрузить бэкап с другого устройства">
-              <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-              <span>Импорт</span>
-            </button>
-            <span class="w-px h-4 bg-white/[0.08]"></span>
-            <button id="btn-inv-cloud-sync" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md hover:bg-white/[0.06] text-sky-400 hover:text-sky-300 text-xs font-medium transition cursor-pointer" title="Облачная синхронизация Windows ↔ Android и проверка обновлений">
-              <i data-lucide="cloud" class="w-3.5 h-3.5"></i>
-              <span>Синхр.</span>
-            </button>
-          </div>
+          <!-- Совместимость со старыми обработчиками (управляются из окна Настроек) -->
+          <button id="btn-inv-budget-picker" type="button" class="hidden"></button>
+          <button id="btn-inv-sync-menu" type="button" class="hidden"></button>
+          <div id="inv-sync-dropdown" class="hidden"></div>
+          <button id="btn-inv-connect" type="button" class="hidden"></button>
+          <button id="btn-inv-add-more" type="button" class="hidden"></button>
+          <button id="btn-inv-switch" type="button" class="hidden"></button>
           <input id="inv-import-file" type="file" accept="application/json,.json" class="hidden" />
         </div>
       </div>
@@ -1659,11 +1666,14 @@
       </div>
     </section>
 
-    <!-- ВКЛАДКА 5: ОБЗОР РЫНКА -->
+    <!-- ВКЛАДКА 3: ЖИВОЙ РЫНОК CS2 (v4.2.0) -->
     <section id="view-overview" class="hidden space-y-5">
-      <div>
-        <h1 class="text-lg sm:text-xl font-semibold text-[#ECEEF2] tracking-tight">Обзор рынка CS2</h1>
-        <p class="text-xs text-[#7D8594] mt-0.5">Историческая капитализация 2013–2026 и ключевые структурные тренды</p>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h1 class="text-lg sm:text-xl font-semibold text-[#ECEEF2] tracking-tight">Рынок CS2 · LIVE</h1>
+          <p class="text-xs text-[#7D8594] mt-0.5">Живые движения 570+ ликвидных скинов, спреды 4 площадок и тепловая карта категорий</p>
+        </div>
+        <span id="ov-live-timestamp" class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 text-[11px] font-medium tabular-nums">4 площадки · LIVE</span>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -1711,6 +1721,40 @@
         </div>
       </div>
 
+      <!-- Живые лидеры движения из облачного фида (v4.2.0) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="glass-card rounded-xl p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-[13px] font-semibold text-[#ECEEF2] flex items-center gap-2">
+              <i data-lucide="trending-up" class="w-4 h-4 text-emerald-400"></i>
+              Топ потенциала и отскока сейчас (LIVE)
+            </h3>
+            <span class="text-[11px] text-emerald-400/90">4 площадки</span>
+          </div>
+          <div id="ov-live-gainers" class="divide-y divide-white/[0.05] text-xs"></div>
+        </div>
+        <div class="glass-card rounded-xl p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-[13px] font-semibold text-[#ECEEF2] flex items-center gap-2">
+              <i data-lucide="flame" class="w-4 h-4 text-amber-400"></i>
+              Максимальные скидки к Steam сейчас (LIVE)
+            </h3>
+            <span class="text-[11px] text-amber-400/90">Охота за лотами</span>
+          </div>
+          <div id="ov-live-discounts" class="divide-y divide-white/[0.05] text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Архив истории рынка (свёрнут по умолчанию, чтобы не захламлять живой экран) -->
+      <details class="glass-card rounded-xl p-4 border border-white/[0.06]">
+        <summary class="cursor-pointer select-none flex items-center justify-between text-xs font-medium text-[#949BA8] hover:text-[#ECEEF2] transition">
+          <span class="inline-flex items-center gap-2">
+            <i data-lucide="history" class="w-4 h-4 text-[#626A78]"></i>
+            <span>Архив: история капитализации CS:GO / CS2 (2013–2026) и ключевые события</span>
+          </span>
+          <span class="text-[11px] text-[#626A78]">Раскрыть ▾</span>
+        </summary>
+        <div class="mt-4 space-y-5">
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <div class="glass-card rounded-xl p-5 lg:col-span-2 flex flex-col">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -1814,6 +1858,8 @@
           </div>
         </div>
       </div>
+        </div>
+      </details>
 
       <div class="rounded-xl border border-white/[0.06] bg-[#11141B] px-4 py-3 text-xs text-[#7D8594] leading-relaxed">
         <strong class="text-[#C9CFD9] font-medium">Предупреждение о рисках:</strong> рынок скинов CS2 не регулируется и зависит от обновлений Valve. Модель отдаёт приоритет активам с конечным или сокращающимся предложением на срок от 1 суток — ∞, однако гарантии доходности не существует.
@@ -1923,39 +1969,99 @@
       </div>
     </section>
     </div>
+
+  <!-- Единое окно: Настройки, Профиль Steam и Синхронизация (v4.2.0) -->
+  <div id="settings-hub-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="w-full max-w-lg rounded-2xl bg-[#11151E] border border-white/[0.10] shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3.5 border-b border-white/[0.07]">
+        <div class="flex items-center gap-2">
+          <i data-lucide="settings" class="w-4 h-4 text-emerald-400"></i>
+          <h3 class="text-sm font-semibold text-[#ECEEF2]">Настройки, Steam и синхронизация</h3>
+        </div>
+        <button id="btn-close-settings-hub" type="button" class="w-7 h-7 rounded-lg hover:bg-white/[0.08] flex items-center justify-center text-[#949BA8] hover:text-[#ECEEF2] cursor-pointer">✕</button>
+      </div>
+      <div class="p-4 space-y-4 overflow-y-auto text-xs">
+        <!-- Единый профиль Steam -->
+        <div class="p-3.5 rounded-xl bg-[#0D1016] border border-white/[0.07] space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-[#ECEEF2] inline-flex items-center gap-1.5">
+              <i data-lucide="user-check" class="w-3.5 h-3.5 text-emerald-400"></i>
+              Профиль Steam и импорт инвентаря
+            </span>
+            <span class="text-[10px] text-[#7D8594]">Публичный SteamID64</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input id="settings-steam-nick" type="text" placeholder="Ник (необязательно)" class="field-control px-3 py-2 rounded-lg text-xs text-[#ECEEF2]" />
+            <input id="settings-steam-id" type="text" placeholder="SteamID64 (7656119...)" class="field-control px-3 py-2 rounded-lg text-xs text-[#ECEEF2] font-mono" />
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button id="btn-settings-save-steam" type="button" class="btn-primary px-3 py-1.5 rounded-lg text-xs cursor-pointer">Сохранить и загрузить инвентарь</button>
+            <button id="btn-toggle-v3-inv-hub" type="button" class="btn-ghost px-3 py-1.5 rounded-lg text-xs cursor-pointer">Стеки и ручной импорт</button>
+          </div>
+          <div id="settings-steam-status" class="text-[11px] text-[#7D8594]"></div>
+        </div>
+
+        <!-- QR-синхронизация и бэкапы -->
+        <div class="p-3.5 rounded-xl bg-[#0D1016] border border-white/[0.07] space-y-2.5">
+          <div class="font-semibold text-[#ECEEF2] inline-flex items-center gap-1.5">
+            <i data-lucide="qr-code" class="w-3.5 h-3.5 text-amber-400"></i>
+            Перенос данных (ПК ↔ Телефон)
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btn-toggle-v4-qr" type="button" class="btn-ghost flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs cursor-pointer">
+              <i data-lucide="qr-code" class="w-3.5 h-3.5 text-amber-400"></i>
+              <span>QR-вход и синк</span>
+            </button>
+            <button id="btn-inv-cloud-sync" type="button" class="btn-ghost flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs cursor-pointer">
+              <i data-lucide="cloud" class="w-3.5 h-3.5 text-sky-400"></i>
+              <span>Облако (Gist)</span>
+            </button>
+            <button id="btn-inv-export-json" type="button" class="btn-ghost flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs cursor-pointer">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Скачать бэкап JSON</span>
+            </button>
+            <button id="btn-inv-import-json" type="button" class="btn-ghost flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs cursor-pointer">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+              <span>Загрузить JSON</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Валюта и обновления -->
+        <div class="p-3.5 rounded-xl bg-[#0D1016] border border-white/[0.07] flex items-center justify-between gap-2 flex-wrap">
+          <div>
+            <div class="font-semibold text-[#ECEEF2]">MVA Market <span class="text-emerald-400 font-mono">v5.0.0</span></div>
+            <div class="text-[11px] text-[#7D8594]">4 площадки · Анти-ловушка · Watchlist</div>
+          </div>
+          <button id="btn-settings-check-update" type="button" class="btn-ghost px-3 py-1.5 rounded-lg text-xs text-emerald-400 cursor-pointer">Проверить обновления</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   </main>
 
-  <!-- Нижняя навигация для телефона -->
-  <nav aria-label="Навигация по вкладкам" class="bottom-nav md:hidden fixed bottom-0 inset-x-0 z-40 grid grid-cols-6 gap-0.5 px-1 py-1">
-    <button type="button" data-tab="deals" class="bottom-tab-btn active relative flex flex-col items-center justify-center py-1.5 px-0.5 rounded-lg min-h-[52px] cursor-pointer">
-      <span class="bottom-tab-indicator absolute top-0 left-3.5 right-3.5 h-[2px] rounded-full bg-[#ECEEF2]"></span>
+  <!-- Нижняя навигация для телефона (v4.2.0: 4 просторные вкладки) -->
+  <nav aria-label="Навигация по вкладкам" class="bottom-nav md:hidden fixed bottom-0 inset-x-0 z-40 grid grid-cols-4 gap-1 px-2 py-1">
+    <button type="button" data-tab="deals" class="bottom-tab-btn active relative flex flex-col items-center justify-center py-1.5 px-1 rounded-lg min-h-[52px] cursor-pointer">
+      <span class="bottom-tab-indicator absolute top-0 left-4 right-4 h-[2px] rounded-full bg-[#ECEEF2]"></span>
       <i data-lucide="flame" class="w-4 h-4 mb-0.5"></i>
-      <span class="text-[10px] font-medium leading-tight truncate max-w-full">Сделки</span>
+      <span class="text-[11px] font-medium leading-tight truncate max-w-full">Сделки</span>
     </button>
-    <button type="button" data-tab="planner" class="bottom-tab-btn relative flex flex-col items-center justify-center py-1.5 px-0.5 rounded-lg min-h-[52px] cursor-pointer">
-      <span class="bottom-tab-indicator absolute top-0 left-3.5 right-3.5 h-[2px] rounded-full bg-[#ECEEF2]"></span>
-      <i data-lucide="pie-chart" class="w-4 h-4 mb-0.5"></i>
-      <span class="text-[10px] font-medium leading-tight truncate max-w-full">Портфель</span>
+    <button type="button" data-tab="inventory" class="bottom-tab-btn relative flex flex-col items-center justify-center py-1.5 px-1 rounded-lg min-h-[52px] cursor-pointer">
+      <span class="bottom-tab-indicator absolute top-0 left-4 right-4 h-[2px] rounded-full bg-[#ECEEF2]"></span>
+      <i data-lucide="briefcase" class="w-4 h-4 mb-0.5"></i>
+      <span class="text-[11px] font-medium leading-tight truncate max-w-full">Портфель</span>
     </button>
-    <button type="button" data-tab="inventory" class="bottom-tab-btn relative flex flex-col items-center justify-center py-1.5 px-0.5 rounded-lg min-h-[52px] cursor-pointer">
-      <span class="bottom-tab-indicator absolute top-0 left-3.5 right-3.5 h-[2px] rounded-full bg-[#ECEEF2]"></span>
-      <i data-lucide="backpack" class="w-4 h-4 mb-0.5"></i>
-      <span class="text-[10px] font-medium leading-tight truncate max-w-full">Инвентарь</span>
-    </button>
-    <button type="button" data-tab="screener" class="bottom-tab-btn relative flex flex-col items-center justify-center py-1.5 px-0.5 rounded-lg min-h-[52px] cursor-pointer">
-      <span class="bottom-tab-indicator absolute top-0 left-3.5 right-3.5 h-[2px] rounded-full bg-[#ECEEF2]"></span>
-      <i data-lucide="sliders-horizontal" class="w-4 h-4 mb-0.5"></i>
-      <span class="text-[10px] font-medium leading-tight truncate max-w-full">Оценка</span>
-    </button>
-    <button type="button" data-tab="overview" class="bottom-tab-btn relative flex flex-col items-center justify-center py-1.5 px-0.5 rounded-lg min-h-[52px] cursor-pointer">
-      <span class="bottom-tab-indicator absolute top-0 left-3.5 right-3.5 h-[2px] rounded-full bg-[#ECEEF2]"></span>
+    <button type="button" data-tab="overview" class="bottom-tab-btn relative flex flex-col items-center justify-center py-1.5 px-1 rounded-lg min-h-[52px] cursor-pointer">
+      <span class="bottom-tab-indicator absolute top-0 left-4 right-4 h-[2px] rounded-full bg-[#ECEEF2]"></span>
       <i data-lucide="line-chart" class="w-4 h-4 mb-0.5"></i>
-      <span class="text-[10px] font-medium leading-tight truncate max-w-full">Обзор</span>
+      <span class="text-[11px] font-medium leading-tight truncate max-w-full">Рынок</span>
     </button>
-    <button type="button" data-tab="alerts" class="bottom-tab-btn relative flex flex-col items-center justify-center py-1.5 px-0.5 rounded-lg min-h-[52px] cursor-pointer">
-      <span class="bottom-tab-indicator absolute top-0 left-3.5 right-3.5 h-[2px] rounded-full bg-[#ECEEF2]"></span>
+    <button type="button" data-tab="alerts" class="bottom-tab-btn relative flex flex-col items-center justify-center py-1.5 px-1 rounded-lg min-h-[52px] cursor-pointer">
+      <span class="bottom-tab-indicator absolute top-0 left-4 right-4 h-[2px] rounded-full bg-[#ECEEF2]"></span>
       <i data-lucide="bell" class="w-4 h-4 mb-0.5"></i>
-      <span class="text-[10px] font-medium leading-tight truncate max-w-full">Сигналы</span>
+      <span class="text-[11px] font-medium leading-tight truncate max-w-full">Сигналы</span>
     </button>
   </nav>
 
@@ -5069,8 +5175,8 @@
       }
 
 
-      const MVA_APP_VERSION = '4.1.0';
-      const MVA_BUILD_STAMP = '2027-01-02T06:48:00Z';
+      const MVA_APP_VERSION = '5.0.0';
+      const MVA_BUILD_STAMP = '2027-01-02T07:15:00Z';
       const MVA_CLOUD_CACHE_KEY = 'mva_market_cloud_cache_v1';
       const MVA_CLOUD_FEED_URL = 'https://raw.githubusercontent.com/veksvt/mva-market/main/data/market_feed.json';
       const MVA_COMMITS_API_URL = 'https://api.github.com/repos/veksvt/mva-market/commits?sha=main&path=mva_market_android_project.b64.txt&per_page=3';
@@ -6326,7 +6432,57 @@ ${body}${linkUrl ? `
         document.getElementById('deals-tab-badge').textContent = String(strongCount);
 
         const qSearch = (state.dealsFilter.search || '').trim().toLowerCase();
+        if (!state.watchlistIds) {
+          try {
+            const rawW = localStorage.getItem('mva_watchlist_v1');
+            state.watchlistIds = new Set(rawW ? JSON.parse(rawW) : []);
+          } catch (_) { state.watchlistIds = new Set(); }
+        }
+        const wlCountEl = document.getElementById('deals-watchlist-count');
+        if (wlCountEl) wlCountEl.textContent = String(state.watchlistIds.size);
+        const wlBtn = document.getElementById('btn-deals-watchlist-filter');
+        if (wlBtn) {
+          wlBtn.classList.toggle('border-amber-400/50', !!state.dealsFilter.onlyWatchlist);
+          wlBtn.classList.toggle('bg-amber-500/15', !!state.dealsFilter.onlyWatchlist);
+          wlBtn.classList.toggle('text-amber-300', !!state.dealsFilter.onlyWatchlist);
+        }
+        const activePreset = state.dealsPreset || 'all';
+        const getV5NetRoute = (ev) => {
+          const feeMap = { 'CSGOMARKET (CSGTM)': 0.05, 'Lis-Skins': 0.07, 'CS.MONEY': 0.07, 'Steam': 0.1304 };
+          let bestSellMp = 'Steam';
+          let bestSellGross = ev.steamPrice || ev.price;
+          let bestSellNet = bestSellGross * (1 - feeMap['Steam']);
+          (ev.mpEntries || []).forEach(([mp, pr]) => {
+            if (mp === ev.bestMarketplace) return;
+            const fee = feeMap[mp] != null ? feeMap[mp] : 0.07;
+            const net = pr * (1 - fee);
+            if (net > bestSellNet) {
+              bestSellNet = net;
+              bestSellGross = pr;
+              bestSellMp = mp;
+            }
+          });
+          const netProfit = bestSellNet - ev.price;
+          const netProfitPct = ev.price > 0 ? (netProfit / ev.price) * 100 : 0;
+          return { bestSellMp, bestSellGross, bestSellNet, netProfit, netProfitPct };
+        };
+        evaluated.forEach(ev => { ev._v5 = getV5NetRoute(ev); });
+        const getFreeBudgetV5 = () => {
+          try {
+            const w = JSON.parse(localStorage.getItem('mva_v4_wallets') || '{}');
+            const total = (+w.steam || 0) + (+w.cm || 0) + (+w.ls || 0) + (+w.csm || 0) + (+w.fiat || 0);
+            if (total >= 5) return total;
+          } catch (_) {}
+          return 50;
+        };
+        const userBudgetV5 = getFreeBudgetV5();
+
         let list = evaluated.filter(ev => {
+          if (state.dealsFilter.onlyWatchlist && !state.watchlistIds.has(ev.id)) return false;
+          if (activePreset === 'fast_flip' && (!ev.hasFast24h && (ev.estSellDays || 9) > 7)) return false;
+          if (activePreset === 'arbitrage' && ev._v5.netProfitPct < 3) return false;
+          if (activePreset === 'deep_dip' && ev.discountVsSteamPct < 20) return false;
+          if (activePreset === 'my_budget' && ev.price > userBudgetV5) return false;
           if (state.dealsFilter.market !== 'all' && ev.bestMarketplace !== state.dealsFilter.market) return false;
           if (state.v4AntiTrapOn && typeof analyzeItemAntiTrapV4 === 'function') {
             const rawItem = state.items.find(i => i.id === ev.id);
@@ -6357,6 +6513,9 @@ ${body}${linkUrl ? `
         else if (state.dealsFilter.sortBy === 'score') list.sort((a, b) => b.score - a.score);
         else if (state.dealsFilter.sortBy === 'price_asc') list.sort((a, b) => a.price - b.price);
         else list.sort((a, b) => b.dealRank - a.dealRank);
+        if (activePreset === 'arbitrage') list.sort((a, b) => (b._v5?.netProfitPct || 0) - (a._v5?.netProfitPct || 0));
+        else if (activePreset === 'fast_flip') list.sort((a, b) => (b.velocityPer100Day || 0) - (a.velocityPer100Day || 0));
+        else if (activePreset === 'deep_dip') list.sort((a, b) => b.discountVsSteamPct - a.discountVsSteamPct);
 
         let savedTotal = 0;
         let savedQtyTotal = 0;
@@ -6385,69 +6544,172 @@ ${body}${linkUrl ? `
           return;
         }
 
-        grid.innerHTML = list.map(ev => {
+        const viewMode = state.dealsViewMode || localStorage.getItem('mva_deals_view_mode') || 'cards';
+        const btnCards = document.getElementById('btn-deals-view-cards');
+        const btnTable = document.getElementById('btn-deals-view-table');
+        if (btnCards && btnTable) {
+          btnCards.className = viewMode === 'cards'
+            ? 'px-2 py-1 rounded-md text-[11px] font-medium bg-white/[0.12] text-[#ECEEF2] transition cursor-pointer'
+            : 'px-2 py-1 rounded-md text-[11px] font-medium text-[#8F97A5] hover:text-[#ECEEF2] transition cursor-pointer';
+          btnTable.className = viewMode === 'table'
+            ? 'px-2 py-1 rounded-md text-[11px] font-medium bg-white/[0.12] text-[#ECEEF2] transition cursor-pointer'
+            : 'px-2 py-1 rounded-md text-[11px] font-medium text-[#8F97A5] hover:text-[#ECEEF2] transition cursor-pointer';
+        }
+        if (viewMode === 'table') {
+          grid.innerHTML = `
+            <div class="col-span-full glass-card rounded-xl overflow-hidden border border-white/[0.07]">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs border-collapse">
+                  <thead class="bg-[#0D1016] text-[11px] text-[#7D8594] border-b border-white/[0.06]">
+                    <tr>
+                      <th class="py-2.5 pl-3 pr-1.5 w-8">★</th>
+                      <th class="py-2.5 px-2">Актив</th>
+                      <th class="py-2.5 px-2">Лучшая цена</th>
+                      <th class="py-2.5 px-2">Steam / Скидка</th>
+                      <th class="py-2.5 px-2">24ч / Год</th>
+                      <th class="py-2.5 px-2">Скорость</th>
+                      <th class="py-2.5 pl-2 pr-3 text-right">Действия</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-white/[0.05] tabular-nums">
+                    ${list.slice(0, 120).map(ev => {
+                      const isSaved = state.savedBuyIds.has(ev.id);
+                      const isFav = state.watchlistIds && state.watchlistIds.has(ev.id);
+                      const mpColor = getMarketplaceColor(ev.bestMarketplace);
+                      return `
+                        <tr class="hover:bg-white/[0.03] transition">
+                          <td class="py-2 pl-3 pr-1.5">
+                            <button type="button" data-fav-id="${ev.id}" class="btn-fav-deal text-sm cursor-pointer ${isFav ? 'text-amber-400' : 'text-[#525A68] hover:text-amber-300'}" title="В избранное">${isFav ? '★' : '☆'}</button>
+                          </td>
+                          <td class="py-2 px-2 max-w-[230px]">
+                            <div class="font-medium text-[#ECEEF2] truncate" title="${ev.name}">${ev.name}</div>
+                            <div class="text-[10px] text-[#626A78]">${CATEGORIES[ev.category].label} · ${ev.score}/100</div>
+                          </td>
+                          <td class="py-2 px-2 whitespace-nowrap">
+                            <div class="font-semibold text-[#ECEEF2]">${fmtMoney(ev.price)}</div>
+                            <div class="text-[10px] text-[#7D8594] flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full inline-block" style="background:${mpColor}"></span>${ev.bestMarketplace}</div>
+                          </td>
+                          <td class="py-2 px-2 whitespace-nowrap">
+                            <div class="text-[#949BA8]">${fmtMoney(ev.steamPrice)}</div>
+                            <div class="text-[10px] text-emerald-400 font-semibold">−${ev.discountVsSteamPct.toFixed(1)}%</div>
+                          </td>
+                          <td class="py-2 px-2 whitespace-nowrap">
+                            <div class="text-emerald-400 font-medium">+${ev.bounce24hPct.toFixed(1)}% (24ч)</div>
+                            <div class="text-[10px] text-[#7D8594]">${Math.round(ev.netAnnual1yPct)}%/год</div>
+                          </td>
+                          <td class="py-2 px-2 whitespace-nowrap text-emerald-400/90">
+                            +$${(ev.velocityPer100Day || 0).toFixed(2)}/д
+                            <div class="text-[10px] text-[#626A78]">~${ev.estSellDays || 1}д</div>
+                          </td>
+                          <td class="py-2 pl-2 pr-3 text-right whitespace-nowrap">
+                            <div class="inline-flex items-center gap-1">
+                              <button type="button" data-save-id="${ev.id}" class="btn-save-deal px-2 py-1 rounded-md text-[11px] cursor-pointer ${isSaved ? 'bg-emerald-500/20 text-emerald-300' : 'bg-white/[0.06] hover:bg-white/[0.12] text-[#ECEEF2]'}">${isSaved ? '✓' : '+'}</button>
+                              <a href="${getMarketplaceLink(ev.bestMarketplace, ev.marketHashName)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-md bg-white/[0.06] hover:bg-white/[0.12] text-[#C9CFD9] text-[11px]">↗</a>
+                              <button type="button" data-inspect-id="${ev.id}" class="btn-inspect-deal px-2 py-1 rounded-md bg-white/[0.06] hover:bg-white/[0.12] text-[#C9CFD9] text-[11px] cursor-pointer">4</button>
+                            </div>
+                          </td>
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        const pagWrap = document.getElementById('deals-pagination-wrap');
+        if (pagWrap) pagWrap.classList.add('hidden');
+        } else {
+        const pageLimit = state.dealsPageLimit || 30;
+        const visibleList = list.slice(0, pageLimit);
+        const pagWrap = document.getElementById('deals-pagination-wrap');
+        const pagBtn = document.getElementById('btn-deals-load-more');
+        if (pagWrap && pagBtn) {
+          const rem = list.length - visibleList.length;
+          if (rem > 0) {
+            pagWrap.classList.remove('hidden');
+            pagBtn.textContent = `Показать ещё (+${Math.min(30, rem)}) · осталось ${rem}`;
+          } else {
+            pagWrap.classList.add('hidden');
+          }
+        }
+        const feedAgeMin = state.cloudFeedLoadedAt ? Math.max(1, Math.round((Date.now() - state.cloudFeedLoadedAt) / 60000)) : null;
+        const freshnessLabel = feedAgeMin != null ? `LIVE · ${feedAgeMin}м назад` : 'LIVE · 4 площадки';
+
+        grid.innerHTML = visibleList.map(ev => {
           const isSaved = state.savedBuyIds.has(ev.id);
+          const isFav = state.watchlistIds && state.watchlistIds.has(ev.id);
           const owned = getOwnedQty(ev.id);
-          const top3 = ev.mpEntries.slice(0, 3);
           const mpColor = getMarketplaceColor(ev.bestMarketplace);
+          const r = ev._v5 || { bestSellMp: 'Steam', bestSellGross: ev.steamPrice, netProfit: 0, netProfitPct: 0 };
+          const hasPosNet = r.netProfit > 0.005;
+          const liqLabel = (ev.estSellDays || 2) <= 2 ? 'выс. ликвид.' : ((ev.estSellDays || 2) <= 5 ? 'ср. ликвид.' : 'спокойная');
 
           return `
-            <div class="glass-card card-interactive rounded-xl p-4 flex flex-col justify-between gap-3.5">
-              <div class="space-y-3">
+            <div class="deal-card-v5 glass-card card-interactive rounded-xl p-4 flex flex-col justify-between gap-3">
+              <div class="space-y-2.5">
                 <div class="flex items-start justify-between gap-2">
                   <div class="min-w-0">
-                    <div class="text-[11px] text-[#7D8594] flex items-center gap-1.5 flex-wrap">
-                      <span>${CATEGORIES[ev.category].label}</span>
+                    <div class="text-[10px] text-[#7D8594] flex items-center gap-1.5 flex-wrap">
+                      <span class="text-emerald-400/90 font-medium">${freshnessLabel}</span>
                       <span>·</span>
-                      <span>${ev.horizon}</span>
-                      ${ev.isDiscovered ? `<span class="px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-400 font-medium">NEW</span>` : ''}
-                      ${owned > 0 ? `<span class="px-1.5 py-0.2 rounded bg-sky-500/15 text-sky-400">В инв: ${owned}</span>` : ''}
+                      <span>${liqLabel} (~${ev.estSellDays || 1}д)</span>
+                      ${owned > 0 ? `<span class="px-1.5 py-0.2 rounded bg-sky-500/15 text-sky-400">В портф: ${owned}</span>` : ''}
                     </div>
                     <h3 class="text-[14px] font-semibold text-[#ECEEF2] truncate mt-0.5" title="${ev.name}">${ev.name}</h3>
                   </div>
-                  <span class="shrink-0 px-2 py-0.5 rounded-md text-[10px] font-medium ${signalBadgeClasses(ev.signal)}">${ev.signalLabel}</span>
-                </div>
-
-                <!-- Чистый ценовой блок без тяжёлой рамки -->
-                <div class="flex items-end justify-between gap-2 pt-0.5">
-                  <div>
-                    <div class="text-[11px] text-[#7D8594] flex items-center gap-1.5">
-                      <span class="w-1.5 h-1.5 rounded-full" style="background:${mpColor}"></span>
-                      <span>${ev.bestMarketplace}</span>
-                    </div>
-                    <div class="text-[22px] leading-tight font-semibold text-[#ECEEF2] tabular-nums tracking-tight mt-0.5">${fmtMoney(ev.price)}</div>
-                  </div>
-                  <div class="text-right tabular-nums">
-                    <div class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 text-[11px] font-semibold">−${ev.discountVsSteamPct.toFixed(1)}% к Steam</div>
-                    <div class="text-[11px] text-emerald-400 font-medium mt-1">24ч: ${fmtMoney(ev.price24h)} (+${ev.bounce24hPct.toFixed(1)}%)</div>
-                    <div class="text-[10px] text-[#626A78] mt-0.5">Steam ${fmtMoney(ev.steamPrice)} · Безуб. ${fmtMoney(ev.breakEvenPrice)}</div>
+                  <div class="shrink-0 flex items-center gap-1">
+                    <button type="button" data-fav-id="${ev.id}" class="btn-fav-deal w-6 h-6 rounded-md flex items-center justify-center text-sm transition cursor-pointer ${isFav ? 'bg-amber-500/15 text-amber-400 border border-amber-400/30' : 'bg-white/[0.04] hover:bg-white/[0.09] text-[#626A78] hover:text-amber-300'}" title="${isFav ? 'Убрать из избранного' : 'Добавить в избранное'}">${isFav ? '★' : '☆'}</button>
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-medium ${signalBadgeClasses(ev.signal)}">${ev.signalLabel}</span>
                   </div>
                 </div>
 
-                <!-- Спокойная строка сравнения 3 площадок -->
-                <div class="grid grid-cols-3 divide-x divide-white/[0.06] rounded-lg bg-[#0D1016] border border-white/[0.05] py-1.5 text-[11px] tabular-nums">
-                  ${top3.map(([mp, pr], i) => `
-                    <div class="px-2">
-                      <div class="text-[10px] text-[#626A78] truncate">${mp}</div>
-                      <div class="font-medium ${i === 0 ? 'text-emerald-400' : 'text-[#C9CFD9]'} mt-0.5">${fmtMoney(pr)}</div>
+                <!-- Главная формула сделки v5.0: Купил -> Продал -> Чистыми в карман -->
+                <div class="rounded-xl bg-[#0D1016] border border-white/[0.06] p-3 space-y-2 tabular-nums">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="text-[10px] text-[#7D8594] flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${mpColor}"></span>
+                        <span class="truncate">Купить: ${ev.bestMarketplace}</span>
+                      </div>
+                      <div class="text-[19px] leading-tight font-semibold text-[#ECEEF2] mt-0.5">${fmtMoney(ev.price)}</div>
                     </div>
-                  `).join('')}
+                    <div class="text-[#525A68] text-xs font-semibold">→</div>
+                    <div class="text-right min-w-0">
+                      <div class="text-[10px] text-[#7D8594] truncate">Продать: ${r.bestSellMp}</div>
+                      <div class="text-[16px] leading-tight font-semibold text-[#C9CFD9] mt-0.5">${fmtMoney(r.bestSellGross)}</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between pt-1.5 border-t border-white/[0.06] text-[11px]">
+                    <span class="text-[#7D8594]">Чистыми после комиссий:</span>
+                    <span class="font-semibold ${hasPosNet ? 'text-emerald-400' : 'text-amber-400'}">
+                      ${hasPosNet ? `+${fmtMoney(r.netProfit)} (+${r.netProfitPct.toFixed(1)}%)` : `−${ev.discountVsSteamPct.toFixed(1)}% к Steam · 24ч +${ev.bounce24hPct.toFixed(1)}%`}
+                    </span>
+                  </div>
                 </div>
 
-                ${renderForecastSvg(ev, true)}
+                <!-- Быстрый калькулятор входа на сумму ($15 / $30 / $50 / $100) -->
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between gap-1 text-[10px] text-[#7D8594]">
+                    <span>Войти на сумму:</span>
+                    <div class="inline-flex items-center gap-1">
+                      ${[15, 30, 50, 100].map(amt => `<button type="button" data-entry-id="${ev.id}" data-entry-amt="${amt}" data-entry-price="${ev.price}" data-entry-net="${Math.max(r.netProfit, ev.price * (ev.bounce24hPct || 0) / 100)}" class="entry-pill-v5 px-1.5 py-0.5 rounded bg-white/[0.04] hover:bg-white/[0.10] border border-white/[0.07] text-[#C9CFD9] font-medium tabular-nums cursor-pointer">$${amt}</button>`).join('')}
+                    </div>
+                  </div>
+                  <div id="entry-calc-${ev.id}" class="hidden rounded-lg bg-emerald-500/[0.08] border border-emerald-500/20 px-2.5 py-1.5 text-[11px] text-emerald-300 tabular-nums"></div>
+                </div>
 
                 <div class="flex items-center justify-between gap-1 text-[11px] text-[#7D8594] tabular-nums">
-                  <span>Рейтинг <strong class="text-[#ECEEF2] font-medium">${ev.score}/100</strong></span>
-                  <span class="text-emerald-400/90 font-medium" title="Чистая скорость капитала на $100 с учётом ликвидности и 7-дн. трейд-бана">⚡ +$${(ev.velocityPer100Day || 0).toFixed(2)}/д · ~${ev.estSellDays || 1}д</span>
+                  <span>Рейтинг <strong class="text-[#ECEEF2] font-medium">${ev.score}/100</strong> · −${ev.discountVsSteamPct.toFixed(1)}% Steam</span>
+                  <span class="text-emerald-400/90 font-medium">⚡ +$${(ev.velocityPer100Day || 0).toFixed(2)}/д</span>
                 </div>
               </div>
 
-              <div class="flex items-center gap-1.5 pt-1">
+              <div class="flex items-center gap-1.5 pt-0.5">
                 <button type="button" data-save-id="${ev.id}" class="btn-save-deal flex-1 py-2 px-3 rounded-lg text-xs transition cursor-pointer ${isSaved ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 font-medium' : 'btn-primary'}">
                   ${isSaved ? '✓ В списке' : '+ В закупку'}
                 </button>
                 <a href="${getMarketplaceLink(ev.bestMarketplace, ev.marketHashName)}" target="_blank" rel="noopener noreferrer" class="btn-ghost py-2 px-2.5 rounded-lg text-xs font-medium">
-                  Открыть ↗
+                  Купить ↗
                 </a>
                 <button type="button" data-inspect-id="${ev.id}" class="btn-inspect-deal btn-ghost py-2 px-2.5 rounded-lg text-xs font-medium cursor-pointer">
                   4 цены
@@ -6456,6 +6718,22 @@ ${body}${linkUrl ? `
             </div>
           `;
         }).join('');
+        }
+
+        grid.querySelectorAll('.btn-fav-deal').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute('data-fav-id');
+            if (!state.watchlistIds) state.watchlistIds = new Set();
+            if (state.watchlistIds.has(id)) {
+              state.watchlistIds.delete(id);
+            } else {
+              state.watchlistIds.add(id);
+            }
+            try { localStorage.setItem('mva_watchlist_v1', JSON.stringify(Array.from(state.watchlistIds))); } catch (_) {}
+            renderDeals();
+          });
+        });
 
         grid.querySelectorAll('.btn-save-deal').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -7040,7 +7318,7 @@ ${body}${linkUrl ? `
           }
           const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
           if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.ctrlKey || e.altKey || e.metaKey) return;
-          const tabByKey = { '1': 'deals', '2': 'planner', '3': 'inventory', '4': 'screener', '5': 'overview', '6': 'alerts' };
+          const tabByKey = { '1': 'deals', '2': 'inventory', '3': 'overview', '4': 'alerts' };
           if (tabByKey[e.key]) switchTab(tabByKey[e.key]);
         });
 
@@ -8703,6 +8981,286 @@ ${body}${linkUrl ? `
 
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
       else boot();
+
+      // === MVA Market v4.2.0: 4-tab UX, Watchlist, Table/Cards, Mobile Filters, Live Overview & Unified Settings ===
+      function updateMobileFiltersBadgeV42() {
+        const b = document.getElementById('mobile-filters-badge');
+        if (!b) return;
+        let active = 0;
+        const cat = document.getElementById('deals-category-filter');
+        const hor = document.getElementById('deals-horizon-filter');
+        const mkt = document.getElementById('deals-market-filter');
+        const dsc = document.getElementById('deals-discount-filter');
+        if (cat && cat.value !== 'all') active++;
+        if (hor && hor.value !== 'all') active++;
+        if (mkt && mkt.value !== 'all') active++;
+        if (dsc && dsc.value !== '0') active++;
+        b.textContent = String(active);
+      }
+
+      function renderLiveOverviewMoversV42() {
+        const gEl = document.getElementById('ov-live-gainers');
+        const dEl = document.getElementById('ov-live-discounts');
+        if (!gEl || !dEl || !Array.isArray(state.items) || !state.items.length) return;
+        const evs = state.items.map(evaluateItem);
+        const topBounce = [...evs].sort((a, b) => (b.bounce24hPct || 0) - (a.bounce24hPct || 0)).slice(0, 6);
+        const topDisc = [...evs].sort((a, b) => (b.discountVsSteamPct || 0) - (a.discountVsSteamPct || 0)).slice(0, 6);
+        gEl.innerHTML = topBounce.map(ev => `
+          <div class="flex items-center justify-between gap-2 py-2">
+            <div class="min-w-0">
+              <div class="text-[#ECEEF2] font-medium truncate">${ev.name}</div>
+              <div class="text-[10px] text-[#626A78]">${ev.bestMarketplace} · ${fmtMoney(ev.price)}</div>
+            </div>
+            <a href="${getMarketplaceLink(ev.bestMarketplace, ev.marketHashName)}" target="_blank" rel="noopener noreferrer" class="shrink-0 font-semibold text-emerald-400 hover:underline tabular-nums">+${(ev.bounce24hPct || 0).toFixed(1)}% (24ч) ↗</a>
+          </div>
+        `).join('');
+        dEl.innerHTML = topDisc.map(ev => `
+          <div class="flex items-center justify-between gap-2 py-2">
+            <div class="min-w-0">
+              <div class="text-[#ECEEF2] font-medium truncate">${ev.name}</div>
+              <div class="text-[10px] text-[#626A78]">${ev.bestMarketplace} ${fmtMoney(ev.price)} vs Steam ${fmtMoney(ev.steamPrice)}</div>
+            </div>
+            <a href="${getMarketplaceLink(ev.bestMarketplace, ev.marketHashName)}" target="_blank" rel="noopener noreferrer" class="shrink-0 font-semibold text-amber-400 hover:underline tabular-nums">−${(ev.discountVsSteamPct || 0).toFixed(1)}% ↗</a>
+          </div>
+        `).join('');
+      }
+
+      function initV420UxOverhaul() {
+        // Watchlist filter toggle
+        const wlBtn = document.getElementById('btn-deals-watchlist-filter');
+        if (wlBtn) {
+          wlBtn.addEventListener('click', () => {
+            state.dealsFilter.onlyWatchlist = !state.dealsFilter.onlyWatchlist;
+            renderDeals();
+          });
+        }
+
+        // View mode switcher: Cards / Table
+        const setViewMode = (mode) => {
+          state.dealsViewMode = mode;
+          try { localStorage.setItem('mva_deals_view_mode', mode); } catch (_) {}
+          renderDeals();
+        };
+        const btnC = document.getElementById('btn-deals-view-cards');
+        const btnT = document.getElementById('btn-deals-view-table');
+        if (btnC) btnC.addEventListener('click', () => setViewMode('cards'));
+        if (btnT) btnT.addEventListener('click', () => setViewMode('table'));
+
+        // Mobile collapsible filters drawer
+        const mobBtn = document.getElementById('btn-mobile-filters-toggle');
+        const drawer = document.getElementById('deals-filters-drawer');
+        if (mobBtn && drawer) {
+          mobBtn.addEventListener('click', () => {
+            drawer.classList.toggle('hidden');
+            drawer.classList.toggle('flex');
+          });
+          ['deals-category-filter', 'deals-horizon-filter', 'deals-market-filter', 'deals-discount-filter'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.addEventListener('change', updateMobileFiltersBadgeV42);
+          });
+          updateMobileFiltersBadgeV42();
+        }
+
+        // Pro-tools shortcuts to Planner & Screener
+        const pBtn = document.getElementById('btn-open-planner-mode');
+        const sBtn = document.getElementById('btn-open-screener-mode');
+        const moreMenu = document.getElementById('more-pro-tools-menu');
+        if (pBtn) pBtn.addEventListener('click', () => { if (moreMenu) moreMenu.classList.add('hidden'); switchTab('planner'); });
+        if (sBtn) sBtn.addEventListener('click', () => { if (moreMenu) moreMenu.classList.add('hidden'); switchTab('screener'); });
+
+        // Unified Settings & Sync Modal
+        const modal = document.getElementById('settings-hub-modal');
+        const openSettings = () => {
+          if (!modal) return;
+          const nickIn = document.getElementById('settings-steam-nick');
+          const idIn = document.getElementById('settings-steam-id');
+          const curAcc = (state.accounts && state.accounts.length) ? state.accounts[0] : null;
+          if (nickIn && curAcc && !nickIn.value) nickIn.value = curAcc.nick || '';
+          if (idIn && !idIn.value) {
+            const savedSid = localStorage.getItem('mva_steam_id64') || (curAcc && curAcc.steamId) || '';
+            idIn.value = savedSid;
+          }
+          modal.classList.remove('hidden');
+        };
+        const closeSettings = () => { if (modal) modal.classList.add('hidden'); };
+        ['btn-open-settings-sidebar', 'btn-open-settings-inv'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener('click', openSettings);
+        });
+        const closeBtn = document.getElementById('btn-close-settings-hub');
+        if (closeBtn) closeBtn.addEventListener('click', closeSettings);
+        if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeSettings(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSettings(); });
+
+        // Close settings modal when launching QR/Gist/Inventory sub-panels so user sees them on Portfolio tab
+        ['btn-toggle-v4-qr', 'btn-toggle-v3-inv-hub', 'btn-inv-cloud-sync'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener('click', () => {
+            closeSettings();
+            if (state.activeTab !== 'inventory') switchTab('inventory');
+          });
+        });
+
+        const updBtn = document.getElementById('btn-settings-check-update');
+        if (updBtn) {
+          updBtn.addEventListener('click', () => {
+            closeSettings();
+            const sbUpd = document.getElementById('btn-sidebar-check-update');
+            if (sbUpd) sbUpd.click();
+          });
+        }
+
+        // Unified Steam save & public inventory fetch
+        const saveSteamBtn = document.getElementById('btn-settings-save-steam');
+        if (saveSteamBtn) {
+          saveSteamBtn.addEventListener('click', () => {
+            const nick = (document.getElementById('settings-steam-nick')?.value || '').trim();
+            const sid = (document.getElementById('settings-steam-id')?.value || '').trim();
+            const stEl = document.getElementById('settings-steam-status');
+            if (!sid) {
+              if (stEl) stEl.textContent = 'Введите SteamID64 (17 цифр, например 7656119...)';
+              return;
+            }
+            try { localStorage.setItem('mva_steam_id64', sid); } catch (_) {}
+            const v3Input = document.getElementById('v3-steamid-input');
+            if (v3Input) v3Input.value = sid;
+            if (nick) {
+              const titleEl = document.getElementById('inv-user-title');
+              if (titleEl) titleEl.textContent = `Портфель · ${nick}`;
+            }
+            const loadBtn = document.getElementById('btn-v3-load-steam-inv');
+            if (loadBtn) loadBtn.click();
+            if (stEl) stEl.textContent = 'Профиль сохранён, загружаем публичный инвентарь...';
+            setTimeout(() => { closeSettings(); switchTab('inventory'); }, 450);
+          });
+        }
+
+        // Hook live overview movers render
+        renderLiveOverviewMoversV42();
+        const origRenderAll = typeof renderAll === 'function' ? renderAll : null;
+        if (origRenderAll) {
+          const prevHook = window.__mvaV42OverviewHooked;
+          if (!prevHook) {
+            window.__mvaV42OverviewHooked = true;
+            setInterval(renderLiveOverviewMoversV42, 4000);
+          }
+        }
+      }
+
+      setTimeout(initV420UxOverhaul, 120);
+
+      // === MVA Market v5.0.0: Premium Trading Terminal ===
+      function renderSellNowBannerV5() {
+        const banner = document.getElementById('v5-sell-now-banner');
+        const listEl = document.getElementById('v5-sell-now-list');
+        const titleEl = document.getElementById('v5-sell-now-title');
+        if (!banner || !listEl) return;
+        const inv = Array.isArray(state.inventory) ? state.inventory : [];
+        if (!inv.length) { banner.classList.add('hidden'); return; }
+        const feeMap = { 'CSGOMARKET (CSGTM)': 0.05, 'Lis-Skins': 0.07, 'CS.MONEY': 0.07, 'Steam': 0.1304 };
+        const readyToSell = [];
+        inv.forEach(pos => {
+          const lockDays = Number(pos.lockDays || 0);
+          const unlockTs = pos.unlockAt ? Date.parse(pos.unlockAt) : 0;
+          const isLocked = lockDays > 0 && (!unlockTs || unlockTs > Date.now());
+          if (isLocked) return;
+          const buyP = Number(pos.buyPrice || 0);
+          if (buyP <= 0) return;
+          const item = state.items.find(i => i.id === pos.itemId || i.name === pos.name || i.marketHashName === pos.name);
+          if (!item) return;
+          const ev = evaluateItem(item);
+          let bestMp = 'Steam';
+          let bestNet = (ev.steamPrice || 0) * (1 - feeMap['Steam']);
+          (ev.mpEntries || []).forEach(([mp, pr]) => {
+            const net = pr * (1 - (feeMap[mp] != null ? feeMap[mp] : 0.07));
+            if (net > bestNet) { bestNet = net; bestMp = mp; }
+          });
+          const qty = Math.max(1, Number(pos.qty || 1));
+          const profitTotal = (bestNet - buyP) * qty;
+          const profitPct = ((bestNet - buyP) / buyP) * 100;
+          if (profitTotal > 0.05 && profitPct >= 3) {
+            readyToSell.push({ name: ev.name, hash: ev.marketHashName, bestMp, qty, profitTotal, profitPct });
+          }
+        });
+        if (!readyToSell.length) {
+          banner.classList.add('hidden');
+          return;
+        }
+        readyToSell.sort((a, b) => b.profitTotal - a.profitTotal);
+        banner.classList.remove('hidden');
+        if (titleEl) titleEl.textContent = `Пора продавать (${readyToSell.length} поз.) — разблокированы и в плюсе`;
+        listEl.innerHTML = readyToSell.slice(0, 6).map(r => `
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-[#0D1016] border border-emerald-500/20 text-xs">
+            <div class="min-w-0">
+              <div class="font-medium text-[#ECEEF2] truncate">${r.name}${r.qty > 1 ? ` ×${r.qty}` : ''}</div>
+              <div class="text-[10px] text-emerald-400 font-semibold tabular-nums">+${fmtMoney(r.profitTotal)} (+${r.profitPct.toFixed(1)}%) чистыми</div>
+            </div>
+            <a href="${getMarketplaceLink(r.bestMp, r.hash)}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2.5 py-1 rounded-md bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-medium text-[11px]">На ${r.bestMp} ↗</a>
+          </div>
+        `).join('');
+      }
+
+      function initV500PremiumTerminal() {
+        // Strategy presets bar
+        const presetsWrap = document.getElementById('deals-strategy-presets');
+        if (presetsWrap) {
+          presetsWrap.querySelectorAll('.preset-chip-v5').forEach(btn => {
+            btn.addEventListener('click', () => {
+              state.dealsPreset = btn.getAttribute('data-preset') || 'all';
+              state.dealsPageLimit = 30;
+              presetsWrap.querySelectorAll('.preset-chip-v5').forEach(b => b.classList.toggle('active', b === btn));
+              renderDeals();
+            });
+          });
+        }
+
+        // Load more pagination button
+        const loadMoreBtn = document.getElementById('btn-deals-load-more');
+        if (loadMoreBtn) {
+          loadMoreBtn.addEventListener('click', () => {
+            state.dealsPageLimit = (state.dealsPageLimit || 30) + 30;
+            renderDeals();
+          });
+        }
+
+        // Reset pagination when filters or search change
+        ['deals-search', 'deals-category-filter', 'deals-horizon-filter', 'deals-market-filter', 'deals-discount-filter', 'deals-sort'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener('input', () => { state.dealsPageLimit = 30; });
+          if (el) el.addEventListener('change', () => { state.dealsPageLimit = 30; });
+        });
+
+        // Delegated click handler for inline quick-entry calculator ($15/$30/$50/$100)
+        const dealsGrid = document.getElementById('deals-grid');
+        if (dealsGrid) {
+          dealsGrid.addEventListener('click', (e) => {
+            const pill = e.target.closest('.entry-pill-v5');
+            if (!pill) return;
+            e.stopPropagation();
+            const id = pill.getAttribute('data-entry-id');
+            const amtUsd = parseFloat(pill.getAttribute('data-entry-amt')) || 30;
+            const unitPrice = parseFloat(pill.getAttribute('data-entry-price')) || 1;
+            const unitNet = parseFloat(pill.getAttribute('data-entry-net')) || 0;
+            const out = document.getElementById('entry-calc-' + id);
+            if (!out) return;
+            const card = pill.closest('.deal-card-v5');
+            if (card) card.querySelectorAll('.entry-pill-v5').forEach(p => p.classList.toggle('active', p === pill));
+            const qty = Math.max(1, Math.floor(amtUsd / unitPrice));
+            const spent = qty * unitPrice;
+            const totalNet = qty * unitNet;
+            out.classList.remove('hidden');
+            out.innerHTML = `Вход: <strong>${qty} шт.</strong> на <strong>${fmtMoney(spent)}</strong> → чистыми <strong>+${fmtMoney(totalNet)}</strong>`;
+          });
+        }
+
+        // Run "Пора продавать" scanner
+        renderSellNowBannerV5();
+        setInterval(renderSellNowBannerV5, 5000);
+      }
+
+      setTimeout(initV500PremiumTerminal, 160);
+
+
     })();
   </script>
 </body>
