@@ -341,7 +341,7 @@
       </div>
 
       <div class="flex items-center justify-between gap-1.5 pt-2 border-t border-white/[0.05]">
-        <span id="sidebar-version-badge" class="px-1.5 py-0.5 rounded bg-white/[0.04] text-[10px] font-mono text-[#949BA8] tabular-nums">v4.0.0</span>
+        <span id="sidebar-version-badge" class="px-1.5 py-0.5 rounded bg-white/[0.04] text-[10px] font-mono text-[#949BA8] tabular-nums">v4.1.0</span>
         <button id="btn-sidebar-check-update" type="button" class="inline-flex items-center gap-1 px-2 py-1 rounded-md hover:bg-white/[0.06] text-[11px] text-emerald-400 hover:text-emerald-300 font-medium transition cursor-pointer" title="Проверить и скачать обновление MVA Market">
           <i data-lucide="download" class="w-3 h-3"></i>
           <span>Обновления</span>
@@ -368,7 +368,7 @@
     <div class="flex items-center gap-1.5 shrink-0">
       <button id="btn-mobile-check-update" type="button" class="btn-ghost inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-[11px] font-mono text-emerald-400 cursor-pointer" title="Проверить и скачать обновление">
         <i data-lucide="download" class="w-3 h-3"></i>
-        <span id="mobile-version-badge">v4.0</span>
+        <span id="mobile-version-badge">v4.1</span>
       </button>
       <button id="btn-mobile-currency" type="button" class="btn-ghost px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-[#ECEEF2] cursor-pointer">USD $</button>
       <button id="btn-mobile-sync" type="button" class="btn-primary inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs shrink-0 cursor-pointer">
@@ -417,6 +417,15 @@
       </div>
 
       <!-- v4.0.0 (#8): Ежедневный план действий (Daily Action Plan) -->
+      <!-- v4.1.0: Компактная 1-строчная сводка дня -->
+      <div id="v41-daily-compact" class="glass-card rounded-xl px-4 py-2 flex items-center justify-between gap-2 border border-sky-500/20 cursor-pointer hover:border-sky-400/35 transition">
+        <div class="flex items-center gap-2 min-w-0 text-xs">
+          <span class="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 text-[10px] font-semibold shrink-0">План дня</span>
+          <span id="v41-daily-one-liner" class="text-[#C9CFD9] truncate">Загружаем лучший чистый вход и статусы трейд-банов...</span>
+        </div>
+        <span class="text-[11px] text-sky-400 shrink-0 font-medium">Подробнее ▾</span>
+      </div>
+
       <div id="v4-daily-plan" class="hidden glass-card rounded-xl p-4 space-y-2.5 border border-sky-500/25">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
@@ -516,43 +525,51 @@
 
       <!-- Pro-инструменты: Арбитраж 4 площадок и Пополнение Steam в плюс -->
       <div class="flex items-center justify-between gap-2 flex-wrap p-1.5 rounded-xl bg-[#0D1016] border border-white/[0.06]">
-        <div class="flex items-center gap-1.5 flex-wrap">
+        <div class="flex items-center gap-1.5 flex-wrap relative">
           <button id="btn-toggle-arbitrage" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-transparent hover:bg-white/[0.05] text-[#C9CFD9] border border-transparent text-xs font-medium transition cursor-pointer">
             <i data-lucide="arrow-left-right" class="w-3.5 h-3.5 text-emerald-400"></i>
             <span>Арбитраж 4 площадок</span>
-          </button>
-          <button id="btn-toggle-steam-topup" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-transparent hover:bg-white/[0.05] text-[#C9CFD9] border border-transparent text-xs font-medium transition cursor-pointer">
-            <i data-lucide="wallet" class="w-3.5 h-3.5 text-sky-400"></i>
-            <span>Пополнение Steam в +</span>
-          </button>
-          <button id="btn-toggle-steam-loop" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-transparent hover:bg-white/[0.05] text-[#C9CFD9] border border-transparent text-xs font-medium transition cursor-pointer">
-            <i data-lucide="repeat-2" class="w-3.5 h-3.5 text-violet-400"></i>
-            <span>Полный круг (Steam Loop)</span>
-          </button>
-          <button id="btn-toggle-dip-sniper" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-transparent hover:bg-white/[0.05] text-[#C9CFD9] border border-transparent text-xs font-medium transition cursor-pointer">
-            <i data-lucide="flame" class="w-3.5 h-3.5 text-amber-400"></i>
-            <span>Сканер просадок</span>
-          </button>
-          <button id="btn-toggle-fiat-calc" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-transparent hover:bg-white/[0.05] text-[#C9CFD9] border border-transparent text-xs font-medium transition cursor-pointer">
-            <i data-lucide="calculator" class="w-3.5 h-3.5 text-teal-400"></i>
-            <span>Калькулятор прибыли (₽ / USDT)</span>
-          </button>
-          <button id="btn-toggle-tradeup" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-transparent hover:bg-white/[0.05] text-[#C9CFD9] border border-transparent text-xs font-medium transition cursor-pointer">
-            <i data-lucide="flame" class="w-3.5 h-3.5 text-orange-400"></i>
-            <span>Крафты CS2</span>
-          </button>
-          <button id="btn-toggle-router" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-transparent hover:bg-white/[0.05] text-[#C9CFD9] border border-transparent text-xs font-medium transition cursor-pointer">
-            <i data-lucide="route" class="w-3.5 h-3.5 text-indigo-400"></i>
-            <span>Маршрутизатор</span>
-          </button>
-          <button id="btn-toggle-backtester" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-transparent hover:bg-white/[0.05] text-[#C9CFD9] border border-transparent text-xs font-medium transition cursor-pointer">
-            <i data-lucide="line-chart" class="w-3.5 h-3.5 text-pink-400"></i>
-            <span>Бэктестер</span>
           </button>
           <button id="btn-toggle-antitrap" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-transparent hover:bg-white/[0.05] text-[#C9CFD9] border border-transparent text-xs font-medium transition cursor-pointer">
             <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i>
             <span>Анти-ловушка</span>
           </button>
+          <button id="btn-toggle-fiat-calc" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-transparent hover:bg-white/[0.05] text-[#C9CFD9] border border-transparent text-xs font-medium transition cursor-pointer">
+            <i data-lucide="calculator" class="w-3.5 h-3.5 text-teal-400"></i>
+            <span>Калькулятор (₽ / USDT)</span>
+          </button>
+          <div class="relative">
+            <button id="btn-more-pro-tools" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-[#C9CFD9] border border-white/[0.07] text-xs font-medium transition cursor-pointer">
+              <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-sky-400"></i>
+              <span>Ещё инструменты ▾</span>
+            </button>
+            <div id="more-pro-tools-menu" class="hidden absolute left-0 mt-1.5 w-60 rounded-xl bg-[#11151E] border border-white/[0.10] shadow-2xl p-1.5 z-40 space-y-0.5">
+              <button id="btn-toggle-steam-topup" type="button" class="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg bg-transparent hover:bg-white/[0.06] text-[#C9CFD9] border border-transparent text-xs font-medium text-left transition cursor-pointer">
+                <i data-lucide="wallet" class="w-3.5 h-3.5 text-sky-400 shrink-0"></i>
+                <span>Пополнение Steam в +</span>
+              </button>
+              <button id="btn-toggle-steam-loop" type="button" class="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg bg-transparent hover:bg-white/[0.06] text-[#C9CFD9] border border-transparent text-xs font-medium text-left transition cursor-pointer">
+                <i data-lucide="repeat-2" class="w-3.5 h-3.5 text-violet-400 shrink-0"></i>
+                <span>Полный круг (Steam Loop)</span>
+              </button>
+              <button id="btn-toggle-dip-sniper" type="button" class="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg bg-transparent hover:bg-white/[0.06] text-[#C9CFD9] border border-transparent text-xs font-medium text-left transition cursor-pointer">
+                <i data-lucide="flame" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
+                <span>Сканер просадок</span>
+              </button>
+              <button id="btn-toggle-tradeup" type="button" class="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg bg-transparent hover:bg-white/[0.06] text-[#C9CFD9] border border-transparent text-xs font-medium text-left transition cursor-pointer">
+                <i data-lucide="flame" class="w-3.5 h-3.5 text-orange-400 shrink-0"></i>
+                <span>Крафты CS2 (Trade-Up)</span>
+              </button>
+              <button id="btn-toggle-router" type="button" class="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg bg-transparent hover:bg-white/[0.06] text-[#C9CFD9] border border-transparent text-xs font-medium text-left transition cursor-pointer">
+                <i data-lucide="route" class="w-3.5 h-3.5 text-indigo-400 shrink-0"></i>
+                <span>Маршрутизатор (4 площадки)</span>
+              </button>
+              <button id="btn-toggle-backtester" type="button" class="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg bg-transparent hover:bg-white/[0.06] text-[#C9CFD9] border border-transparent text-xs font-medium text-left transition cursor-pointer">
+                <i data-lucide="line-chart" class="w-3.5 h-3.5 text-pink-400 shrink-0"></i>
+                <span>Бэктестер стратегий</span>
+              </button>
+            </div>
+          </div>
         </div>
         <span id="fx-live-badge" class="px-2.5 py-1 rounded-md bg-white/[0.03] border border-white/[0.05] text-[11px] text-[#949BA8] tabular-nums">USD/RUB: 92.00 ₽</span>
       </div>
@@ -1051,8 +1068,8 @@
           </div>
           <div>
             <div class="flex items-center gap-2 flex-wrap">
-              <h1 id="inv-user-title" class="text-lg font-semibold text-[#ECEEF2]">Профиль Steam не подключён</h1>
-              <span id="inv-steamid-badge" class="px-2 py-0.5 rounded-md bg-white/[0.05] text-[#949BA8] text-[11px] font-mono">Гость</span>
+              <h1 id="inv-user-title" class="text-lg font-semibold text-[#ECEEF2]">Мой портфель</h1>
+              <span id="inv-steamid-badge" class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-300 text-[11px] font-mono">4 площадки · LIVE</span>
             </div>
             <p class="text-xs text-[#7D8594] mt-0.5">Учёт ваших скинов, кейсов и капсул, оценка по 4 площадкам и доходность</p>
           </div>
@@ -1063,18 +1080,26 @@
             <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
             <span>Подобрать под бюджет</span>
           </button>
-          <button id="btn-toggle-v3-inv-hub" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/25 text-xs font-medium transition cursor-pointer">
-            <i data-lucide="download-cloud" class="w-3.5 h-3.5"></i>
-            <span>SteamID / Стеки / Equity</span>
-          </button>
           <button id="btn-toggle-v4-capital" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-violet-500/15 hover:bg-violet-500/25 text-violet-300 border border-violet-500/25 text-xs font-medium transition cursor-pointer">
             <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
-            <span>Capital OS</span>
+            <span>Капитал и кошельки</span>
           </button>
-          <button id="btn-toggle-v4-qr" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/25 text-xs font-medium transition cursor-pointer">
-            <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
-            <span>QR-вход</span>
-          </button>
+          <div class="relative">
+            <button id="btn-inv-sync-menu" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/[0.05] hover:bg-white/[0.09] text-[#ECEEF2] border border-white/[0.08] text-xs font-medium transition cursor-pointer">
+              <i data-lucide="qr-code" class="w-3.5 h-3.5 text-amber-400"></i>
+              <span>Синхронизация и импорт ▾</span>
+            </button>
+            <div id="inv-sync-dropdown" class="hidden absolute right-0 mt-1.5 w-56 rounded-xl bg-[#11151E] border border-white/[0.10] shadow-2xl p-1.5 z-40 space-y-0.5">
+              <button id="btn-toggle-v4-qr" type="button" class="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg hover:bg-white/[0.06] text-[#ECEEF2] text-xs text-left transition cursor-pointer">
+                <i data-lucide="qr-code" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
+                <span>QR-вход (ПК ↔ Телефон)</span>
+              </button>
+              <button id="btn-toggle-v3-inv-hub" type="button" class="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg hover:bg-white/[0.06] text-[#ECEEF2] text-xs text-left transition cursor-pointer">
+                <i data-lucide="download-cloud" class="w-3.5 h-3.5 text-sky-400 shrink-0"></i>
+                <span>Импорт SteamID64 и Стеки</span>
+              </button>
+            </div>
+          </div>
           <button id="btn-inv-connect" type="button" class="btn-primary px-3.5 py-2 rounded-lg text-xs cursor-pointer">
             Подключить аккаунт Steam
           </button>
@@ -1858,14 +1883,19 @@
                 <span class="font-semibold text-[#ECEEF2]">Облачный Telegram-бот 24/7 (GitHub Actions)</span>
                 <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-semibold">v3.0 Готов</span>
               </div>
-              <p class="text-[11px] text-[#7D8594]">Работает каждые 30 мин даже при выключенном ПК и телефоне. Добавьте <code class="text-[#C9CFD9]">TELEGRAM_BOT_TOKEN</code> и <code class="text-[#C9CFD9]">TELEGRAM_CHAT_ID</code> в GitHub → Settings → Secrets → Actions.</p>
-              <div class="flex flex-wrap gap-1.5 text-[10px] text-[#949BA8]">
-                <span class="px-1.5 py-0.5 rounded bg-white/[0.04] font-mono">/top</span>
-                <span class="px-1.5 py-0.5 rounded bg-white/[0.04] font-mono">/fx</span>
-                <span class="px-1.5 py-0.5 rounded bg-white/[0.04] font-mono">/check AK-47</span>
-                <span class="px-1.5 py-0.5 rounded bg-white/[0.04] font-mono">/mute</span>
-                <span class="px-1.5 py-0.5 rounded bg-white/[0.04]">Тихие часы: 23:00–08:00 МСК</span>
-              </div>
+              <p class="text-[11px] text-[#7D8594]">Присылает лучшие сделки и отвечает на команды в Telegram каждые 30 минут, даже если телефон и ПК выключены. Ночью (23:00–08:00 МСК) работает тихий режим.</p>
+              <details class="text-[11px] text-[#949BA8] bg-white/[0.02] rounded-lg px-2.5 py-1.5 border border-white/[0.05]">
+                <summary class="cursor-pointer text-[#C9CFD9] font-medium">Как подключить и список команд</summary>
+                <div class="mt-2 space-y-1.5 text-[11px]">
+                  <div>Добавьте <code class="text-emerald-300">TELEGRAM_BOT_TOKEN</code> и <code class="text-emerald-300">TELEGRAM_CHAT_ID</code> в GitHub → Settings → Secrets → Actions.</div>
+                  <div class="flex flex-wrap gap-1.5 text-[10px]">
+                    <span class="px-1.5 py-0.5 rounded bg-white/[0.05] font-mono">/top</span>
+                    <span class="px-1.5 py-0.5 rounded bg-white/[0.05] font-mono">/fx</span>
+                    <span class="px-1.5 py-0.5 rounded bg-white/[0.05] font-mono">/check AK-47</span>
+                    <span class="px-1.5 py-0.5 rounded bg-white/[0.05] font-mono">/mute</span>
+                  </div>
+                </div>
+              </details>
             </div>
 
             <div class="pt-3 border-t border-white/[0.06] space-y-1.5 text-xs">
@@ -5039,8 +5069,8 @@
       }
 
 
-      const MVA_APP_VERSION = '4.0.0';
-      const MVA_BUILD_STAMP = '2027-01-02T06:30:00Z';
+      const MVA_APP_VERSION = '4.1.0';
+      const MVA_BUILD_STAMP = '2027-01-02T06:48:00Z';
       const MVA_CLOUD_CACHE_KEY = 'mva_market_cloud_cache_v1';
       const MVA_CLOUD_FEED_URL = 'https://raw.githubusercontent.com/veksvt/mva-market/main/data/market_feed.json';
       const MVA_COMMITS_API_URL = 'https://api.github.com/repos/veksvt/mva-market/commits?sha=main&path=mva_market_android_project.b64.txt&per_page=3';
@@ -6298,6 +6328,10 @@ ${body}${linkUrl ? `
         const qSearch = (state.dealsFilter.search || '').trim().toLowerCase();
         let list = evaluated.filter(ev => {
           if (state.dealsFilter.market !== 'all' && ev.bestMarketplace !== state.dealsFilter.market) return false;
+          if (state.v4AntiTrapOn && typeof analyzeItemAntiTrapV4 === 'function') {
+            const rawItem = state.items.find(i => i.id === ev.id);
+            if (rawItem && rawItem.isCloudFeed && !analyzeItemAntiTrapV4(rawItem).safe) return false;
+          }
           if (state.dealsFilter.category && state.dealsFilter.category !== 'all' && ev.category !== state.dealsFilter.category) return false;
           if (qSearch && !ev.name.toLowerCase().includes(qSearch) && !(ev.marketHashName || '').toLowerCase().includes(qSearch)) return false;
           const hf = state.dealsFilter.horizon || 'all';
@@ -6785,7 +6819,7 @@ ${body}${linkUrl ? `
       }
 
       function renderAll() {
-        const steps = [renderDeals, renderPlanner, renderInventory, renderOverviewKPIs, renderScreener, renderInspector, renderMarketPulseV3, renderPortfolioV3Hub, renderDailyActionPlanV4, renderCapitalOsV4];
+        const steps = [renderDeals, renderPlanner, renderInventory, renderOverviewKPIs, renderScreener, renderInspector, renderMarketPulseV3, renderPortfolioV3Hub, renderDailyActionPlanV4, renderCapitalOsV4, syncDailyCompactLineV41];
         steps.forEach(fn => {
           try { fn(); } catch (err) { console.error('Render error in ' + fn.name + ':', err); }
         });
@@ -8243,7 +8277,7 @@ ${body}${linkUrl ? `
 
       function loadV4State() {
         try {
-          state.v4AntiTrapOn = localStorage.getItem(MVA_V4_ANTITRAP_KEY) === '1';
+          state.v4AntiTrapOn = localStorage.getItem(MVA_V4_ANTITRAP_KEY) !== '0';
           const rw = localStorage.getItem(MVA_V4_WALLETS_KEY);
           if (rw) state.v4Wallets = Object.assign({ steam: 0, cm: 0, ls: 0, csm: 0, fiat: 0, reinvestPct: 70 }, JSON.parse(rw));
         } catch (_e) {}
@@ -8333,11 +8367,11 @@ ${body}${linkUrl ? `
           <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg bg-[#0D1016] border border-white/[0.05] text-xs">
             <div class="flex items-center gap-2 flex-wrap">
               <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-semibold">✓ ${a.coverage}/4</span>
-              <span class="font-medium text-[#ECEEF2]">${it.marketHashName || it.name}</span>
+              <button type="button" onclick="copySkinNameV41('${(it.marketHashName || it.name).replace(/'/g, "\\'")}')" class="font-medium text-[#ECEEF2] hover:text-emerald-300 transition text-left cursor-pointer" title="Скопировать название скина">${it.marketHashName || it.name} 📋</button>
               ${a.rebound ? '<span class="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 text-[10px]">Отскок ↑</span>' : ''}
             </div>
             <div class="flex items-center gap-3 tabular-nums">
-              <span class="text-[11px] text-[#949BA8]">${a.buyVenue} (${fmtMoney(a.buyP)}) → ${a.sellVenue} (${fmtMoney(a.sellP)})</span>
+              <a href="${getVenueDirectUrlV41(a.buyVenue, it.marketHashName || it.name)}" target="_blank" rel="noopener" class="text-[11px] text-sky-300 hover:underline">${a.buyVenue} (${fmtMoney(a.buyP)}) ↗</a><span class="text-[11px] text-[#7D8594]">→</span><a href="${getVenueDirectUrlV41(a.sellVenue, it.marketHashName || it.name)}" target="_blank" rel="noopener" class="text-[11px] text-[#949BA8] hover:text-[#ECEEF2] hover:underline">${a.sellVenue} (${fmtMoney(a.sellP)}) ↗</a>
               <span class="font-bold text-emerald-400">+${a.netRoi.toFixed(1)}%</span>
             </div>
           </div>`).join('') || '<div class="text-xs text-[#7D8594]">Нет чистых сделок по текущим порогам.</div>';
@@ -8569,6 +8603,69 @@ ${body}${linkUrl ? `
         });
       }
 
+
+      // =========================================================================
+      // MVA MARKET v4.1.0 — UX-чистка (меню инструментов, 1-клик копирование/ссылки, сводка дня)
+      // =========================================================================
+      function getVenueDirectUrlV41(venue, mhn) {
+        const q = encodeURIComponent(mhn || '');
+        if (venue === 'Steam') return `https://steamcommunity.com/market/listings/730/${q}`;
+        if (venue === 'CS.MONEY') return `https://cs.money/ru/market/buy/?search=${q}`;
+        if (venue === 'Lis-Skins') return `https://lis-skins.com/ru/market/csgo/?query=${q}`;
+        return `https://market.csgo.com/ru/?search=${q}`;
+      }
+
+      window.copySkinNameV41 = function(mhn) {
+        if (!mhn) return;
+        navigator.clipboard?.writeText(mhn).then(() => {
+          showSimpleToast('Скопировано', mhn, 'border-l-emerald-400');
+        }).catch(() => {});
+      };
+
+      function syncDailyCompactLineV41() {
+        const oneLine = document.getElementById('v41-daily-one-liner');
+        if (!oneLine) return;
+        const now = Date.now();
+        const inv = state.inventory || [];
+        const unlocking = inv.filter(p => Number(p.lockUntil) > 0 && Number(p.lockUntil) <= now + 86400000).length;
+        const safeTop = (state.items || []).map(it => ({ it, a: analyzeItemAntiTrapV4(it) })).filter(x => x.a.safe && x.a.netRoi >= 4).sort((a, b) => b.a.netRoi - a.a.netRoi);
+        const parts = [];
+        if (unlocking > 0) parts.push(`🔓 ${unlocking} поз. выходят из 7д бана`);
+        if (safeTop.length) {
+          const best = safeTop[0];
+          parts.push(`⚡ Лучший чистый вход: ${best.it.marketHashName || best.it.name} (+${best.a.netRoi.toFixed(1)}%)`);
+        }
+        parts.push(`🛡️ Анти-ловушка: ${state.v4AntiTrapOn ? 'Вкл' : 'Выкл'}`);
+        oneLine.textContent = parts.join('  ·  ');
+      }
+
+      function initV41UxPolish() {
+        const moreBtn = document.getElementById('btn-more-pro-tools');
+        const moreMenu = document.getElementById('more-pro-tools-menu');
+        if (moreBtn && moreMenu) {
+          moreBtn.addEventListener('click', (e) => { e.stopPropagation(); moreMenu.classList.toggle('hidden'); });
+          moreMenu.querySelectorAll('button').forEach(b => b.addEventListener('click', () => moreMenu.classList.add('hidden')));
+        }
+        const syncBtn = document.getElementById('btn-inv-sync-menu');
+        const syncMenu = document.getElementById('inv-sync-dropdown');
+        if (syncBtn && syncMenu) {
+          syncBtn.addEventListener('click', (e) => { e.stopPropagation(); syncMenu.classList.toggle('hidden'); });
+          syncMenu.querySelectorAll('button').forEach(b => b.addEventListener('click', () => syncMenu.classList.add('hidden')));
+        }
+        document.addEventListener('click', () => {
+          moreMenu?.classList.add('hidden');
+          syncMenu?.classList.add('hidden');
+        });
+        const compactBar = document.getElementById('v41-daily-compact');
+        if (compactBar) {
+          compactBar.addEventListener('click', () => {
+            const p = document.getElementById('v4-daily-plan');
+            if (p) { p.classList.toggle('hidden'); if (!p.classList.contains('hidden')) renderDailyActionPlanV4(); }
+          });
+        }
+        syncDailyCompactLineV41();
+      }
+
       function boot() {
         restoreSession();
         restoreCloudFeedCache();
@@ -8577,6 +8674,7 @@ ${body}${linkUrl ? `
         bindEvents();
         initV3Modules();
         initV4Modules();
+        initV41UxPolish();
         renderMarketplacesStrip();
         populateSelects();
         initCharts();
