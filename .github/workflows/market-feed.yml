@@ -1,0 +1,25 @@
+name: Update Cloud Market Feed
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-feed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: base64 -d cloud_feed_script.b64.txt > update_market_feed.py && python3 update_market_feed.py
+      - run: |
+          git config user.name "MVA Market Bot"
+          git config user.email "bot@mva-market.local"
+          git add data/market_feed.json
+          git diff --staged --quiet || git commit -m "chore: update cloud market feed"
+          git push
