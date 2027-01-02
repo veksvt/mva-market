@@ -21,10 +21,15 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: base64 -d cloud_feed_script.b64.txt > update_market_feed.py && python3 update_market_feed.py
+      - name: Sync PWA index.html for GitHub Pages
+        run: |
+          base64 -d mva_market_desktop_project.b64.txt > _tmp_pwa.zip
+          unzip -o -p _tmp_pwa.zip index.html > index.html
+          rm -f _tmp_pwa.zip
       - run: |
           git config user.name "MVA Market Bot"
           git config user.email "bot@mva-market.local"
-          git add data/market_feed.json
+          git add data/market_feed.json index.html
           [ -f data/bot_state.json ] && git add data/bot_state.json || true
           git diff --staged --quiet || git commit -m "chore: update cloud market feed"
           git push
