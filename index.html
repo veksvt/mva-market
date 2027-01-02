@@ -163,6 +163,32 @@
     .preset-chip-v5 { transition: all .15s ease; }
     .preset-chip-v5.active { background: rgba(16,185,129,0.16); color: #34D399; border-color: rgba(16,185,129,0.45); }
     .entry-pill-v5.active { background: rgba(16,185,129,0.22); color: #6EE7B7; border-color: rgba(16,185,129,0.5); }
+    /* v6.0.0 New Year 2027 Dark Luxury Theme (toggleable) */
+    body.ny-theme-on {
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(56, 189, 248, 0.10), transparent 65%),
+        radial-gradient(ellipse 50% 35% at 85% 5%, rgba(251, 191, 36, 0.07), transparent 60%);
+    }
+    body.ny-theme-on .glass-card {
+      border-color: rgba(186, 230, 253, 0.11);
+      box-shadow: 0 8px 28px -12px rgba(2, 6, 23, 0.75), inset 0 1px 0 rgba(251, 191, 36, 0.06);
+    }
+    body.ny-theme-on .bottom-nav {
+      border-top-color: rgba(251, 191, 36, 0.18);
+    }
+    #v6-ny-garland {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #38BDF8 20%, #FBBF24 50%, #34D399 80%, transparent);
+      opacity: 0.65;
+    }
+    #v6-snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 35;
+    }
   </style>
   <meta name="theme-color" content="#0A0C10" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -171,6 +197,8 @@
   <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22MVA%20Market%22%2C%22short_name%22%3A%22MVA%20Market%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230A0C10%22%2C%22theme_color%22%3A%22%230A0C10%22%7D" />
 </head>
 <body class="min-h-screen antialiased selection:bg-white/15 selection:text-white">
+  <div id="v6-ny-garland" class="fixed top-0 inset-x-0 z-50 pointer-events-none"></div>
+  <canvas id="v6-snow-canvas" aria-hidden="true"></canvas>
   <!-- Контейнер всплывающих уведомлений -->
   <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-3 sm:px-0"></div>
 
@@ -333,7 +361,7 @@
       </div>
 
       <div class="flex items-center justify-between gap-1.5 pt-2 border-t border-white/[0.05]">
-        <span id="sidebar-version-badge" class="px-1.5 py-0.5 rounded bg-emerald-500/10 text-[10px] font-mono text-emerald-300 border border-emerald-500/20 tabular-nums">v5.1.0</span>
+        <span id="sidebar-version-badge" class="px-1.5 py-0.5 rounded bg-sky-500/15 text-[10px] font-mono text-sky-300 border border-amber-400/35 tabular-nums">v6.0.0 ❄️</span>
         <button id="btn-sidebar-check-update" type="button" class="inline-flex items-center gap-1 px-2 py-1 rounded-md hover:bg-white/[0.06] text-[11px] text-emerald-400 hover:text-emerald-300 font-medium transition cursor-pointer" title="Проверить и скачать обновление MVA Market">
           <i data-lucide="download" class="w-3 h-3"></i>
           <span>Обновления</span>
@@ -2060,10 +2088,19 @@
           <div class="text-[10px] text-[#626A78]">Все карточки сделок, шторка «4 цены» и баннер «Пора продавать» пересчитываются мгновенно.</div>
         </div>
 
+        <!-- Новогодняя тема 2027 (v6.0.0) -->
+        <div class="p-3.5 rounded-xl bg-[#0D1016] border border-amber-400/20 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-semibold text-[#ECEEF2]">❄️ Новогодний дизайн 2027</div>
+            <div class="text-[10px] text-[#7D8594]">Мягкий падающий снег и зимнее морозно-золотое свечение</div>
+          </div>
+          <button id="btn-toggle-ny-theme" type="button" class="px-3 py-1.5 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-400/35 text-xs font-medium cursor-pointer">Вкл ❄️</button>
+        </div>
+
         <!-- Валюта и обновления -->
         <div class="p-3.5 rounded-xl bg-[#0D1016] border border-white/[0.07] flex items-center justify-between gap-2 flex-wrap">
           <div>
-            <div class="font-semibold text-[#ECEEF2]">MVA Market <span class="text-emerald-400 font-mono">v5.1.0</span></div>
+            <div class="font-semibold text-[#ECEEF2]">MVA Market <span class="text-amber-300 font-mono">v6.0.0 ❄️</span></div>
             <div class="text-[11px] text-[#7D8594]">4 площадки · Анти-ловушка · Watchlist</div>
           </div>
           <button id="btn-settings-check-update" type="button" class="btn-ghost px-3 py-1.5 rounded-lg text-xs text-emerald-400 cursor-pointer">Проверить обновления</button>
@@ -5228,8 +5265,8 @@
       }
 
 
-      const MVA_APP_VERSION = '5.1.0';
-      const MVA_BUILD_STAMP = '2027-01-02T07:45:00Z';
+      const MVA_APP_VERSION = '6.0.0';
+      const MVA_BUILD_STAMP = '2027-01-02T09:25:00Z';
       const MVA_CLOUD_CACHE_KEY = 'mva_market_cloud_cache_v1';
       const MVA_CLOUD_FEED_URL = 'https://raw.githubusercontent.com/veksvt/mva-market/main/data/market_feed.json';
       const MVA_COMMITS_API_URL = 'https://api.github.com/repos/veksvt/mva-market/commits?sha=main&path=mva_market_android_project.b64.txt&per_page=3';
@@ -5476,6 +5513,8 @@ ${body}${linkUrl ? `
                 liveSources,
                 notes: spreadPct >= 3 ? `${cls.notes} Спред ${spreadPct.toFixed(1)}% между площадками.` : cls.notes,
                 isCloudFeed: true,
+                img: entry.img || '',
+                vol24h: Number(entry.vol || 0),
                 quotes: quotesObj
               };
               state.items.push(newItem);
@@ -6698,18 +6737,22 @@ ${body}${linkUrl ? `
           const liqLabel = (ev.estSellDays || 2) <= 2 ? 'выс. ликвид.' : ((ev.estSellDays || 2) <= 5 ? 'ср. ликвид.' : 'спокойная');
 
           return `
-            <div class="deal-card-v5 glass-card card-interactive rounded-xl p-4 flex flex-col justify-between gap-3">
+            <div class="deal-card-v5 glass-card card-interactive rounded-xl p-4 flex flex-col justify-between gap-3 relative overflow-hidden">
+              <div class="absolute top-0 inset-x-0 h-[2px]" style="background:${ev.category === 'covert_fuel' ? '#EB4B4B' : ev.category === 'case_rare' || ev.category === 'sticker_capsule' ? '#F59E0B' : ev.category === 'collection_discontinued' ? '#D32CE6' : '#38BDF8'};opacity:0.7"></div>
               <div class="space-y-2.5">
                 <div class="flex items-start justify-between gap-2">
-                  <div class="min-w-0">
-                    <div class="text-[10px] text-[#7D8594] flex items-center gap-1.5 flex-wrap">
-                      <span class="text-emerald-400/90 font-medium">${freshnessLabel}</span>
-                      ${(typeof getFreshDropBadgeV51 === 'function' ? getFreshDropBadgeV51(ev) : '')}
-                      <span>·</span>
-                      <span>${liqLabel} (~${ev.estSellDays || 1}д)</span>
-                      ${owned > 0 ? `<span class="px-1.5 py-0.2 rounded bg-sky-500/15 text-sky-400">В портф: ${owned}</span>` : ''}
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    ${ev.img ? `<img src="${ev.img}" alt="" loading="lazy" decoding="async" class="w-12 h-9 object-contain rounded-lg bg-[#0A0D13] border border-white/[0.07] p-0.5 shrink-0" onerror="this.style.display='none'" />` : ''}
+                    <div class="min-w-0">
+                      <div class="text-[10px] text-[#7D8594] flex items-center gap-1.5 flex-wrap">
+                        <span class="text-emerald-400/90 font-medium">${freshnessLabel}</span>
+                        ${(typeof getFreshDropBadgeV51 === 'function' ? getFreshDropBadgeV51(ev) : '')}
+                        <span>·</span>
+                        <span>${ev.vol24h > 0 ? `${ev.vol24h} прод./д` : `${liqLabel} (~${ev.estSellDays || 1}д)`}</span>
+                        ${owned > 0 ? `<span class="px-1.5 py-0.2 rounded bg-sky-500/15 text-sky-400">В портф: ${owned}</span>` : ''}
+                      </div>
+                      <h3 class="text-[14px] font-semibold text-[#ECEEF2] truncate mt-0.5" title="${ev.name}">${ev.name}</h3>
                     </div>
-                    <h3 class="text-[14px] font-semibold text-[#ECEEF2] truncate mt-0.5" title="${ev.name}">${ev.name}</h3>
                   </div>
                   <div class="shrink-0 flex items-center gap-1">
                     <button type="button" data-fav-id="${ev.id}" class="btn-fav-deal w-6 h-6 rounded-md flex items-center justify-center text-sm transition cursor-pointer ${isFav ? 'bg-amber-500/15 text-amber-400 border border-amber-400/30' : 'bg-white/[0.04] hover:bg-white/[0.09] text-[#626A78] hover:text-amber-300'}" title="${isFav ? 'Убрать из избранного' : 'Добавить в избранное'}">${isFav ? '★' : '☆'}</button>
@@ -9398,8 +9441,12 @@ ${body}${linkUrl ? `
         if (typeof renderInventory === 'function') renderInventory();
         if (typeof renderDeals === 'function') renderDeals();
         if (typeof renderSellNowBannerV5 === 'function') renderSellNowBannerV5();
+        const totalPortVal = state.inventory.reduce((s, p) => s + (Number(p.buyPrice || 0) * Math.max(1, Number(p.qty || 1))), 0);
+        const sameItemVal = state.inventory.filter(p => p.itemId === ev.id || p.name === ev.name).reduce((s, p) => s + (Number(p.buyPrice || 0) * Math.max(1, Number(p.qty || 1))), 0);
+        const sharePct = totalPortVal > 0 ? (sameItemVal / totalPortVal) * 100 : 0;
         if (typeof showSimpleToast === 'function') {
-          showSimpleToast('Добавлено в портфель', `${ev.name} · ${fmtMoney(ev.price)} (${ev.bestMarketplace}) · 7д трейд-бан`);
+          const warn = (state.inventory.length >= 3 && sharePct > 20) ? ` · ⚠️ Доля в портфеле ${sharePct.toFixed(0)}%` : '';
+          showSimpleToast('Добавлено в портфель', `${ev.name} · ${fmtMoney(ev.price)} · 7д трейд-бан${warn}`);
         }
       }
 
@@ -9471,6 +9518,18 @@ ${body}${linkUrl ? `
             <div class="font-semibold ${boProfit > 0 ? 'text-emerald-400' : 'text-[#949BA8]'} shrink-0">${boProfit >= 0 ? '+' : ''}${fmtMoney(boProfit)}</div>
           </div>` : ''}
 
+          <!-- Снайпер-цель по Избранному (v6.0.0) -->
+          <div class="rounded-xl bg-amber-500/[0.06] border border-amber-400/25 p-3 flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <div class="text-[10px] text-amber-300 font-semibold">🎯 Снайпер-цель (Watchlist Alert)</div>
+              <div class="text-[10px] text-[#7D8594]">Сигнал при падении цены ниже цели</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <input id="v6-sniper-target-input" type="number" step="0.01" min="0.05" value="${(ev.price * 0.94).toFixed(2)}" class="field-control w-20 px-2 py-1 rounded-lg text-xs text-[#ECEEF2] tabular-nums" />
+              <button id="btn-v6-save-sniper" type="button" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/35 text-[11px] font-medium cursor-pointer">Задать ★</button>
+            </div>
+          </div>
+
           <div class="rounded-xl bg-[#0D1016] border border-white/[0.06] p-2.5">
             ${typeof renderForecastSvg === 'function' ? renderForecastSvg(ev, false) : ''}
           </div>
@@ -9485,6 +9544,25 @@ ${body}${linkUrl ? `
           </div>
         `;
 
+        const sBtn = document.getElementById('btn-v6-save-sniper');
+        if (sBtn) {
+          sBtn.addEventListener('click', () => {
+            const val = parseFloat(document.getElementById('v6-sniper-target-input')?.value || '0');
+            if (val > 0) {
+              try {
+                const map = JSON.parse(localStorage.getItem('mva_watchlist_targets_v1') || '{}');
+                map[ev.id] = val;
+                localStorage.setItem('mva_watchlist_targets_v1', JSON.stringify(map));
+                if (!state.watchlistIds) state.watchlistIds = new Set();
+                state.watchlistIds.add(ev.id);
+                localStorage.setItem('mva_watchlist_v1', JSON.stringify(Array.from(state.watchlistIds)));
+              } catch (_) {}
+              hapticTapV51(20);
+              renderDeals();
+              if (typeof showSimpleToast === 'function') showSimpleToast('Снайпер активирован ★', `${ev.name} — цель ≤ ${fmtMoney(val)}`);
+            }
+          });
+        }
         const bBtn = document.getElementById('btn-v51-modal-bought');
         if (bBtn) {
           bBtn.addEventListener('click', () => {
@@ -9609,6 +9687,112 @@ ${body}${linkUrl ? `
       }
 
       setTimeout(initV510ExecutionUpgrade, 200);
+
+      // === MVA Market v6.0.0: New Year 2027 Luxury Snowfall & Watchlist Sniper ===
+      function initV600NewYearAndSniper() {
+        const canvas = document.getElementById('v6-snow-canvas');
+        const garland = document.getElementById('v6-ny-garland');
+        const toggleBtn = document.getElementById('btn-toggle-ny-theme');
+        let nyEnabled = localStorage.getItem('mva_ny_theme_2027') !== 'off';
+        let rafId = null;
+        let flakes = [];
+
+        function resizeCanvas() {
+          if (!canvas) return;
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        }
+
+        function startSnow() {
+          if (!canvas) return;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+          resizeCanvas();
+          const count = window.innerWidth < 768 ? 24 : 38;
+          flakes = Array.from({ length: count }, () => ({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: 1.1 + Math.random() * 2.1,
+            vy: 0.35 + Math.random() * 0.75,
+            vx: -0.25 + Math.random() * 0.5,
+            a: 0.22 + Math.random() * 0.45
+          }));
+          const draw = () => {
+            if (!nyEnabled) return;
+            if (!document.hidden) {
+              ctx.clearRect(0, 0, canvas.width, canvas.height);
+              for (let i = 0; i < flakes.length; i++) {
+                const f = flakes[i];
+                f.y += f.vy;
+                f.x += f.vx + Math.sin(f.y * 0.012) * 0.22;
+                if (f.y > canvas.height + 6) { f.y = -6; f.x = Math.random() * canvas.width; }
+                if (f.x > canvas.width + 6) f.x = -6;
+                if (f.x < -6) f.x = canvas.width + 6;
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                ctx.fillStyle = i % 5 === 0 ? `rgba(251,191,36,${(f.a * 0.75).toFixed(2)})` : `rgba(224,242,254,${f.a.toFixed(2)})`;
+                ctx.fill();
+              }
+            }
+            rafId = requestAnimationFrame(draw);
+          };
+          if (rafId) cancelAnimationFrame(rafId);
+          rafId = requestAnimationFrame(draw);
+        }
+
+        function applyNyTheme() {
+          document.body.classList.toggle('ny-theme-on', nyEnabled);
+          if (garland) garland.classList.toggle('hidden', !nyEnabled);
+          if (canvas) canvas.classList.toggle('hidden', !nyEnabled);
+          if (toggleBtn) {
+            toggleBtn.textContent = nyEnabled ? 'Вкл ❄️' : 'Выкл';
+            toggleBtn.className = nyEnabled
+              ? 'px-3 py-1.5 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-400/35 text-xs font-medium cursor-pointer'
+              : 'px-3 py-1.5 rounded-lg bg-white/[0.06] text-[#949BA8] border border-white/[0.10] text-xs font-medium cursor-pointer';
+          }
+          if (nyEnabled) startSnow();
+          else if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        }
+
+        window.addEventListener('resize', resizeCanvas, { passive: true });
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', () => {
+            nyEnabled = !nyEnabled;
+            try { localStorage.setItem('mva_ny_theme_2027', nyEnabled ? 'on' : 'off'); } catch (_) {}
+            applyNyTheme();
+          });
+        }
+        applyNyTheme();
+
+        // Watchlist Sniper auto-check against live prices
+        function checkWatchlistSniperV6() {
+          try {
+            const targets = JSON.parse(localStorage.getItem('mva_watchlist_targets_v1') || '{}');
+            const keys = Object.keys(targets);
+            if (!keys.length || !Array.isArray(state.items)) return;
+            window.__mvaSniperNotified = window.__mvaSniperNotified || new Set();
+            keys.forEach(id => {
+              if (window.__mvaSniperNotified.has(id)) return;
+              const raw = state.items.find(i => i.id === id);
+              if (!raw) return;
+              const ev = evaluateItem(raw);
+              const tPrice = Number(targets[id] || 0);
+              if (tPrice > 0 && ev.price > 0 && ev.price <= tPrice) {
+                window.__mvaSniperNotified.add(id);
+                hapticTapV51(35);
+                if (typeof showSimpleToast === 'function') {
+                  showSimpleToast('🎯 Снайпер-цель пробита!', `${ev.name}: ${fmtMoney(ev.price)} на ${ev.bestMarketplace} (цель ${fmtMoney(tPrice)})`);
+                }
+              }
+            });
+          } catch (_) {}
+        }
+        setTimeout(checkWatchlistSniperV6, 2500);
+        setInterval(checkWatchlistSniperV6, 15000);
+      }
+
+      setTimeout(initV600NewYearAndSniper, 240);
+
 
 
 
