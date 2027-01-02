@@ -325,12 +325,15 @@
         </div>
       </div>
 
-      <div id="sync-status-badge" class="text-center text-[10px] text-[#626A78] pt-1 tabular-nums">
-        4 площадки · ≥100%/год · 24ч — ∞
+      <div id="sidebar-fx-signal" class="text-center text-[10px] text-[#949BA8] bg-white/[0.03] border border-white/[0.06] rounded-md py-1 px-1.5 tabular-nums">
+        USD/RUB · загрузка курса...
+      </div>
+      <div id="sync-status-badge" class="text-center text-[10px] text-[#626A78] pt-0.5 tabular-nums">
+        4 площадки · от 1 суток · LIVE
       </div>
 
       <div class="flex items-center justify-between gap-1.5 pt-2 border-t border-white/[0.05]">
-        <span id="sidebar-version-badge" class="px-1.5 py-0.5 rounded bg-emerald-500/10 text-[10px] font-mono text-emerald-300 border border-emerald-500/20 tabular-nums">v5.0.0</span>
+        <span id="sidebar-version-badge" class="px-1.5 py-0.5 rounded bg-emerald-500/10 text-[10px] font-mono text-emerald-300 border border-emerald-500/20 tabular-nums">v5.1.0</span>
         <button id="btn-sidebar-check-update" type="button" class="inline-flex items-center gap-1 px-2 py-1 rounded-md hover:bg-white/[0.06] text-[11px] text-emerald-400 hover:text-emerald-300 font-medium transition cursor-pointer" title="Проверить и скачать обновление MVA Market">
           <i data-lucide="download" class="w-3 h-3"></i>
           <span>Обновления</span>
@@ -587,11 +590,11 @@
                 <i data-lucide="flame" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
                 <span>Сканер просадок</span>
               </button>
-              <button id="btn-open-planner-mode" type="button" class="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg bg-transparent hover:bg-white/[0.06] text-[#C9CFD9] border border-transparent text-xs font-medium text-left transition cursor-pointer">
+              <button id="btn-open-planner-mode" type="button" class="hidden">
                 <i data-lucide="pie-chart" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
                 <span>Автоподбор под бюджет</span>
               </button>
-              <button id="btn-open-screener-mode" type="button" class="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg bg-transparent hover:bg-white/[0.06] text-[#C9CFD9] border border-transparent text-xs font-medium text-left transition cursor-pointer">
+              <button id="btn-open-screener-mode" type="button" class="hidden">
                 <i data-lucide="table-2" class="w-3.5 h-3.5 text-sky-400 shrink-0"></i>
                 <span>Детальная оценка (Скринер)</span>
               </button>
@@ -604,7 +607,7 @@
                 <i data-lucide="route" class="w-3.5 h-3.5 text-indigo-400 shrink-0"></i>
                 <span>Маршрутизатор (4 площадки)</span>
               </button>
-              <button id="btn-toggle-backtester" type="button" class="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg bg-transparent hover:bg-white/[0.06] text-[#C9CFD9] border border-transparent text-xs font-medium text-left transition cursor-pointer">
+              <button id="btn-toggle-backtester" type="button" class="hidden">
                 <i data-lucide="line-chart" class="w-3.5 h-3.5 text-pink-400 shrink-0"></i>
                 <span>Бэктестер стратегий</span>
               </button>
@@ -2027,15 +2030,65 @@
           </div>
         </div>
 
+        <!-- Мои реальные комиссии 4 площадок (v5.1.0) -->
+        <div class="p-3.5 rounded-xl bg-[#0D1016] border border-white/[0.07] space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-[#ECEEF2] inline-flex items-center gap-1.5">
+              <i data-lucide="percent" class="w-3.5 h-3.5 text-emerald-400"></i>
+              Мои комиссии площадок (%)
+            </span>
+            <button id="btn-reset-user-fees" type="button" class="text-[10px] text-[#7D8594] hover:text-[#ECEEF2] cursor-pointer">Сбросить</button>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+            <label class="space-y-1">
+              <span class="text-[#7D8594] block">CSGTM (%)</span>
+              <input id="user-fee-cm" type="number" step="0.1" min="0" max="30" value="5.0" class="field-control w-full px-2 py-1.5 rounded-lg text-xs text-[#ECEEF2] tabular-nums" />
+            </label>
+            <label class="space-y-1">
+              <span class="text-[#7D8594] block">Lis-Skins (%)</span>
+              <input id="user-fee-ls" type="number" step="0.1" min="0" max="30" value="7.0" class="field-control w-full px-2 py-1.5 rounded-lg text-xs text-[#ECEEF2] tabular-nums" />
+            </label>
+            <label class="space-y-1">
+              <span class="text-[#7D8594] block">CS.MONEY (%)</span>
+              <input id="user-fee-csm" type="number" step="0.1" min="0" max="30" value="7.0" class="field-control w-full px-2 py-1.5 rounded-lg text-xs text-[#ECEEF2] tabular-nums" />
+            </label>
+            <label class="space-y-1">
+              <span class="text-[#7D8594] block">Steam (%)</span>
+              <input id="user-fee-st" type="number" step="0.1" min="0" max="30" value="13.04" class="field-control w-full px-2 py-1.5 rounded-lg text-xs text-[#ECEEF2] tabular-nums" />
+            </label>
+          </div>
+          <div class="text-[10px] text-[#626A78]">Все карточки сделок, шторка «4 цены» и баннер «Пора продавать» пересчитываются мгновенно.</div>
+        </div>
+
         <!-- Валюта и обновления -->
         <div class="p-3.5 rounded-xl bg-[#0D1016] border border-white/[0.07] flex items-center justify-between gap-2 flex-wrap">
           <div>
-            <div class="font-semibold text-[#ECEEF2]">MVA Market <span class="text-emerald-400 font-mono">v5.0.0</span></div>
+            <div class="font-semibold text-[#ECEEF2]">MVA Market <span class="text-emerald-400 font-mono">v5.1.0</span></div>
             <div class="text-[11px] text-[#7D8594]">4 площадки · Анти-ловушка · Watchlist</div>
           </div>
           <button id="btn-settings-check-update" type="button" class="btn-ghost px-3 py-1.5 rounded-lg text-xs text-emerald-400 cursor-pointer">Проверить обновления</button>
         </div>
       </div>
+    </div>
+  </div>
+
+
+  <!-- Индикатор Pull-to-Refresh для телефона (v5.1.0) -->
+  <div id="v51-ptr-bar" class="hidden fixed top-2 left-1/2 -translate-x-1/2 z-50 px-3.5 py-1.5 rounded-full bg-[#11151E] border border-emerald-500/35 text-emerald-300 text-xs font-medium shadow-2xl">
+    ↻ Обновляю цены 4 площадок...
+  </div>
+
+  <!-- Быстрая шторка «4 цены» поверх Сделок (v5.1.0) -->
+  <div id="v51-compare-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl bg-[#11151E] border border-white/[0.10] shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="flex items-start justify-between gap-3 px-4 py-3.5 border-b border-white/[0.07]">
+        <div class="min-w-0">
+          <div id="v51-cmp-sub" class="text-[11px] text-[#7D8594]">4 площадки · реальные комиссии</div>
+          <h3 id="v51-cmp-title" class="text-sm font-semibold text-[#ECEEF2] truncate mt-0.5">—</h3>
+        </div>
+        <button id="btn-close-v51-compare" type="button" class="w-7 h-7 rounded-lg hover:bg-white/[0.08] flex items-center justify-center text-[#949BA8] hover:text-[#ECEEF2] shrink-0 cursor-pointer">✕</button>
+      </div>
+      <div id="v51-cmp-body" class="p-4 space-y-3.5 overflow-y-auto text-xs"></div>
     </div>
   </div>
 
@@ -5175,8 +5228,8 @@
       }
 
 
-      const MVA_APP_VERSION = '5.0.0';
-      const MVA_BUILD_STAMP = '2027-01-02T07:15:00Z';
+      const MVA_APP_VERSION = '5.1.0';
+      const MVA_BUILD_STAMP = '2027-01-02T07:45:00Z';
       const MVA_CLOUD_CACHE_KEY = 'mva_market_cloud_cache_v1';
       const MVA_CLOUD_FEED_URL = 'https://raw.githubusercontent.com/veksvt/mva-market/main/data/market_feed.json';
       const MVA_COMMITS_API_URL = 'https://api.github.com/repos/veksvt/mva-market/commits?sha=main&path=mva_market_android_project.b64.txt&per_page=3';
@@ -6448,7 +6501,7 @@ ${body}${linkUrl ? `
         }
         const activePreset = state.dealsPreset || 'all';
         const getV5NetRoute = (ev) => {
-          const feeMap = { 'CSGOMARKET (CSGTM)': 0.05, 'Lis-Skins': 0.07, 'CS.MONEY': 0.07, 'Steam': 0.1304 };
+          const feeMap = typeof getUserVenueFeesV51 === 'function' ? getUserVenueFeesV51() : { 'CSGOMARKET (CSGTM)': 0.05, 'Lis-Skins': 0.07, 'CS.MONEY': 0.07, 'Steam': 0.1304 };
           let bestSellMp = 'Steam';
           let bestSellGross = ev.steamPrice || ev.price;
           let bestSellNet = bestSellGross * (1 - feeMap['Steam']);
@@ -6651,6 +6704,7 @@ ${body}${linkUrl ? `
                   <div class="min-w-0">
                     <div class="text-[10px] text-[#7D8594] flex items-center gap-1.5 flex-wrap">
                       <span class="text-emerald-400/90 font-medium">${freshnessLabel}</span>
+                      ${(typeof getFreshDropBadgeV51 === 'function' ? getFreshDropBadgeV51(ev) : '')}
                       <span>·</span>
                       <span>${liqLabel} (~${ev.estSellDays || 1}д)</span>
                       ${owned > 0 ? `<span class="px-1.5 py-0.2 rounded bg-sky-500/15 text-sky-400">В портф: ${owned}</span>` : ''}
@@ -6705,14 +6759,17 @@ ${body}${linkUrl ? `
               </div>
 
               <div class="flex items-center gap-1.5 pt-0.5">
-                <button type="button" data-save-id="${ev.id}" class="btn-save-deal flex-1 py-2 px-3 rounded-lg text-xs transition cursor-pointer ${isSaved ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 font-medium' : 'btn-primary'}">
-                  ${isSaved ? '✓ В списке' : '+ В закупку'}
+                <button type="button" data-bought-id="${ev.id}" class="btn-quick-bought-v51 flex-1 py-2 px-2.5 rounded-lg text-xs font-medium bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition cursor-pointer" title="Записать покупку в портфель с 7-дн. трейд-баном">
+                  ✓ Купил
                 </button>
-                <a href="${getMarketplaceLink(ev.bestMarketplace, ev.marketHashName)}" target="_blank" rel="noopener noreferrer" class="btn-ghost py-2 px-2.5 rounded-lg text-xs font-medium">
+                <a href="${getMarketplaceLink(ev.bestMarketplace, ev.marketHashName)}" target="_blank" rel="noopener noreferrer" class="btn-primary py-2 px-2.5 rounded-lg text-xs font-medium">
                   Купить ↗
                 </a>
                 <button type="button" data-inspect-id="${ev.id}" class="btn-inspect-deal btn-ghost py-2 px-2.5 rounded-lg text-xs font-medium cursor-pointer">
                   4 цены
+                </button>
+                <button type="button" data-save-id="${ev.id}" class="btn-save-deal btn-ghost py-2 px-2 rounded-lg text-xs transition cursor-pointer ${isSaved ? 'text-emerald-400 border-emerald-500/30' : ''}" title="${isSaved ? 'В списке закупки' : 'Добавить в список закупки'}">
+                  ${isSaved ? '✓' : '+'}
                 </button>
               </div>
             </div>
@@ -6752,10 +6809,8 @@ ${body}${linkUrl ? `
 
         grid.querySelectorAll('.btn-inspect-deal').forEach(btn => {
           btn.addEventListener('click', () => {
-            state.selectedId = btn.getAttribute('data-inspect-id');
-            switchTab('screener');
-            renderScreener();
-            renderInspector();
+            const id = btn.getAttribute('data-inspect-id');
+            if (typeof openCompareModalV51 === 'function') openCompareModalV51(id);
           });
         });
       }
@@ -9157,7 +9212,7 @@ ${body}${linkUrl ? `
         if (!banner || !listEl) return;
         const inv = Array.isArray(state.inventory) ? state.inventory : [];
         if (!inv.length) { banner.classList.add('hidden'); return; }
-        const feeMap = { 'CSGOMARKET (CSGTM)': 0.05, 'Lis-Skins': 0.07, 'CS.MONEY': 0.07, 'Steam': 0.1304 };
+        const feeMap = typeof getUserVenueFeesV51 === 'function' ? getUserVenueFeesV51() : { 'CSGOMARKET (CSGTM)': 0.05, 'Lis-Skins': 0.07, 'CS.MONEY': 0.07, 'Steam': 0.1304 };
         const readyToSell = [];
         inv.forEach(pos => {
           const lockDays = Number(pos.lockDays || 0);
@@ -9259,6 +9314,302 @@ ${body}${linkUrl ? `
       }
 
       setTimeout(initV500PremiumTerminal, 160);
+
+      // === MVA Market v5.1.0: Simple, Fast & Profitable Execution Engine ===
+      function hapticTapV51(ms) {
+        try { if (navigator && typeof navigator.vibrate === 'function') navigator.vibrate(ms || 18); } catch (_) {}
+      }
+
+      function getUserVenueFeesV51() {
+        const def = { 'CSGOMARKET (CSGTM)': 0.05, 'Lis-Skins': 0.07, 'CS.MONEY': 0.07, 'Steam': 0.1304 };
+        try {
+          const raw = localStorage.getItem('mva_user_venue_fees_v1');
+          if (!raw) return def;
+          const p = JSON.parse(raw);
+          return {
+            'CSGOMARKET (CSGTM)': isFinite(+p.cm) ? Math.max(0, Math.min(0.4, +p.cm / 100)) : def['CSGOMARKET (CSGTM)'],
+            'Lis-Skins': isFinite(+p.ls) ? Math.max(0, Math.min(0.4, +p.ls / 100)) : def['Lis-Skins'],
+            'CS.MONEY': isFinite(+p.csm) ? Math.max(0, Math.min(0.4, +p.csm / 100)) : def['CS.MONEY'],
+            'Steam': isFinite(+p.st) ? Math.max(0, Math.min(0.4, +p.st / 100)) : def['Steam'],
+          };
+        } catch (_) { return def; }
+      }
+
+      function getFreshDropBadgeV51(ev) {
+        try {
+          const prevMap = window.__mvaPrevFeedPrices || JSON.parse(localStorage.getItem('mva_prev_feed_prices_v1') || '{}');
+          window.__mvaPrevFeedPrices = prevMap;
+          const prev = Number(prevMap[ev.id] || prevMap[ev.marketHashName] || 0);
+          if (prev > 0 && ev.price > 0 && ev.price < prev * 0.985) {
+            const dropPct = ((prev - ev.price) / prev) * 100;
+            if (dropPct >= 1.5 && dropPct <= 60) {
+              return `<span class="px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold">NEW −${dropPct.toFixed(1)}%</span>`;
+            }
+          }
+        } catch (_) {}
+        return '';
+      }
+
+      function snapshotPricesForDropDiffV51() {
+        try {
+          if (!Array.isArray(state.items) || !state.items.length) return;
+          const existing = localStorage.getItem('mva_prev_feed_prices_v1');
+          const snap = {};
+          state.items.forEach(it => {
+            const ev = evaluateItem(it);
+            if (ev && ev.price > 0) snap[ev.id] = Number(ev.price.toFixed(3));
+          });
+          if (!existing) {
+            localStorage.setItem('mva_prev_feed_prices_v1', JSON.stringify(snap));
+            window.__mvaPrevFeedPrices = snap;
+          } else {
+            window.__mvaPrevFeedPrices = JSON.parse(existing);
+            // Refresh baseline every 6 hours so fresh drops stay relevant
+            const lastTs = Number(localStorage.getItem('mva_prev_feed_ts_v1') || 0);
+            if (Date.now() - lastTs > 6 * 3600 * 1000) {
+              localStorage.setItem('mva_prev_feed_prices_v1', JSON.stringify(snap));
+              localStorage.setItem('mva_prev_feed_ts_v1', String(Date.now()));
+            }
+          }
+        } catch (_) {}
+      }
+
+      function quickAddBoughtToPortfolioV51(itemId) {
+        const raw = state.items.find(i => i.id === itemId);
+        if (!raw) return;
+        const ev = evaluateItem(raw);
+        if (!Array.isArray(state.inventory)) state.inventory = [];
+        const unlockAt = new Date(Date.now() + 7 * 24 * 3600 * 1000).toISOString();
+        state.inventory.unshift({
+          uid: 'qb_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          itemId: ev.id,
+          name: ev.name,
+          marketHashName: ev.marketHashName || ev.name,
+          qty: 1,
+          buyPrice: Number(ev.price.toFixed(2)),
+          marketplace: ev.bestMarketplace,
+          lockDays: 7,
+          unlockAt,
+          addedAt: new Date().toISOString()
+        });
+        if (typeof persistInventory === 'function') persistInventory();
+        else { try { localStorage.setItem('mva_market_inventory_v1', JSON.stringify(state.inventory)); } catch (_) {} }
+        hapticTapV51(25);
+        if (typeof renderInventory === 'function') renderInventory();
+        if (typeof renderDeals === 'function') renderDeals();
+        if (typeof renderSellNowBannerV5 === 'function') renderSellNowBannerV5();
+        if (typeof showSimpleToast === 'function') {
+          showSimpleToast('Добавлено в портфель', `${ev.name} · ${fmtMoney(ev.price)} (${ev.bestMarketplace}) · 7д трейд-бан`);
+        }
+      }
+
+      function openCompareModalV51(itemId) {
+        const modal = document.getElementById('v51-compare-modal');
+        const titleEl = document.getElementById('v51-cmp-title');
+        const subEl = document.getElementById('v51-cmp-sub');
+        const bodyEl = document.getElementById('v51-cmp-body');
+        if (!modal || !bodyEl) return;
+        const raw = state.items.find(i => i.id === itemId);
+        if (!raw) return;
+        const ev = evaluateItem(raw);
+        const fees = getUserVenueFeesV51();
+        if (titleEl) titleEl.textContent = ev.name;
+        if (subEl) subEl.textContent = `${CATEGORIES[ev.category]?.label || 'CS2'} · Рейтинг ${ev.score}/100 · ~${ev.estSellDays || 1}д продажа`;
+
+        const venues = (ev.mpEntries || []).map(([mp, pr]) => {
+          const fee = fees[mp] != null ? fees[mp] : 0.07;
+          const net = pr * (1 - fee);
+          return { mp, pr, feePct: (fee * 100).toFixed(1), net };
+        });
+        const bestBuy = venues[0] || { mp: ev.bestMarketplace, pr: ev.price };
+        const bestSell = [...venues].sort((a, b) => b.net - a.net)[0] || { mp: 'Steam', pr: ev.steamPrice, net: ev.steamPrice * (1 - fees['Steam']) };
+        const netSpread = bestSell.net - bestBuy.pr;
+        const netSpreadPct = bestBuy.pr > 0 ? (netSpread / bestBuy.pr) * 100 : 0;
+
+        // Recommended Steam Buy Order (~10% below Steam)
+        const recBuyOrder = (ev.steamPrice || ev.price) * 0.90;
+        const bestNonSteam = venues.filter(v => v.mp !== 'Steam').sort((a, b) => b.net - a.net)[0];
+        const boProfit = bestNonSteam ? (bestNonSteam.net - recBuyOrder) : 0;
+
+        bodyEl.innerHTML = `
+          <div class="rounded-xl bg-[#0D1016] border border-white/[0.07] p-3 flex items-center justify-between gap-2 tabular-nums">
+            <div>
+              <div class="text-[10px] text-[#7D8594]">Лучшая связка сейчас</div>
+              <div class="font-semibold text-[#ECEEF2] mt-0.5">${bestBuy.mp} ${fmtMoney(bestBuy.pr)} → ${bestSell.mp} ${fmtMoney(bestSell.pr)}</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[10px] text-[#7D8594]">Чистыми</div>
+              <div class="font-semibold ${netSpread > 0 ? 'text-emerald-400' : 'text-amber-400'} mt-0.5">${netSpread >= 0 ? '+' : ''}${fmtMoney(netSpread)} (${netSpreadPct >= 0 ? '+' : ''}${netSpreadPct.toFixed(1)}%)</div>
+            </div>
+          </div>
+
+          <div class="space-y-1.5 tabular-nums">
+            ${venues.map((v, i) => `
+              <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-[#0D1016] border ${i === 0 ? 'border-emerald-500/35' : 'border-white/[0.06]'}">
+                <div class="min-w-0">
+                  <div class="font-medium text-[#ECEEF2] flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full" style="background:${getMarketplaceColor(v.mp)}"></span>
+                    <span>${v.mp}</span>
+                    ${i === 0 ? '<span class="px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-400 text-[10px]">Дешевле всех</span>' : ''}
+                  </div>
+                  <div class="text-[10px] text-[#626A78]">На руки (−${v.feePct}%): <span class="text-[#949BA8]">${fmtMoney(v.net)}</span></div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="font-semibold text-[#ECEEF2]">${fmtMoney(v.pr)}</span>
+                  <a href="${getMarketplaceLink(v.mp, ev.marketHashName)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-md bg-white/[0.06] hover:bg-white/[0.12] text-[#C9CFD9] text-[11px]">Открыть ↗</a>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          ${bestNonSteam ? `
+          <div class="rounded-xl bg-sky-500/[0.06] border border-sky-500/20 p-3 flex items-center justify-between gap-2 tabular-nums">
+            <div>
+              <div class="text-[10px] text-sky-300 font-medium">💡 Рекомендованный Buy Order в Steam (−10%)</div>
+              <div class="text-[#C9CFD9] mt-0.5">Ордер ${fmtMoney(recBuyOrder)} → выход на ${bestNonSteam.mp} (${fmtMoney(bestNonSteam.net)} чист.)</div>
+            </div>
+            <div class="font-semibold ${boProfit > 0 ? 'text-emerald-400' : 'text-[#949BA8]'} shrink-0">${boProfit >= 0 ? '+' : ''}${fmtMoney(boProfit)}</div>
+          </div>` : ''}
+
+          <div class="rounded-xl bg-[#0D1016] border border-white/[0.06] p-2.5">
+            ${typeof renderForecastSvg === 'function' ? renderForecastSvg(ev, false) : ''}
+          </div>
+
+          <div class="flex items-center gap-2 pt-1">
+            <button id="btn-v51-modal-bought" type="button" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/35 font-semibold text-xs cursor-pointer">
+              ✓ Купил за ${fmtMoney(bestBuy.pr)} → в портфель (7д)
+            </button>
+            <a href="${getMarketplaceLink(bestBuy.mp, ev.marketHashName)}" target="_blank" rel="noopener noreferrer" class="btn-primary py-2.5 px-3.5 rounded-xl text-xs font-medium">
+              Купить ↗
+            </a>
+          </div>
+        `;
+
+        const bBtn = document.getElementById('btn-v51-modal-bought');
+        if (bBtn) {
+          bBtn.addEventListener('click', () => {
+            quickAddBoughtToPortfolioV51(ev.id);
+            modal.classList.add('hidden');
+          });
+        }
+        modal.classList.remove('hidden');
+      }
+
+      function updateFxSignalV51() {
+        const el = document.getElementById('sidebar-fx-signal');
+        if (!el) return;
+        const fx = Number(state.usdToRub || 0);
+        if (!fx || fx < 30) { el.textContent = 'USD/RUB · авто-курс'; return; }
+        let base = Number(localStorage.getItem('mva_fx_base_7d') || 0);
+        if (!base || base < 30) {
+          base = fx;
+          try { localStorage.setItem('mva_fx_base_7d', String(fx)); } catch (_) {}
+        }
+        const diffPct = ((fx - base) / base) * 100;
+        let hint = 'курс стабилен';
+        let cls = 'text-[#949BA8]';
+        if (diffPct <= -1.2) { hint = 'выгодно заводить ₽'; cls = 'text-emerald-400'; }
+        else if (diffPct >= 1.2) { hint = 'выгодно выводить в ₽'; cls = 'text-amber-400'; }
+        el.innerHTML = `<span class="text-[#ECEEF2] font-medium">$1 = ${fx.toFixed(1)} ₽</span> · <span class="${cls}">${hint}</span>`;
+      }
+
+      function initV510ExecutionUpgrade() {
+        // Close compare modal
+        const cmpModal = document.getElementById('v51-compare-modal');
+        const cmpClose = document.getElementById('btn-close-v51-compare');
+        if (cmpClose && cmpModal) cmpClose.addEventListener('click', () => cmpModal.classList.add('hidden'));
+        if (cmpModal) cmpModal.addEventListener('click', (e) => { if (e.target === cmpModal) cmpModal.classList.add('hidden'); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && cmpModal) cmpModal.classList.add('hidden'); });
+
+        // Delegated 1-click "✓ Купил" on deal cards + haptic on watchlist star
+        const dealsGrid = document.getElementById('deals-grid');
+        if (dealsGrid) {
+          dealsGrid.addEventListener('click', (e) => {
+            const bBtn = e.target.closest('.btn-quick-bought-v51');
+            if (bBtn) {
+              e.stopPropagation();
+              quickAddBoughtToPortfolioV51(bBtn.getAttribute('data-bought-id'));
+              return;
+            }
+            if (e.target.closest('.btn-fav-deal')) hapticTapV51(15);
+          });
+        }
+
+        // Custom venue fees inputs in Settings modal
+        const feeInputs = {
+          cm: document.getElementById('user-fee-cm'),
+          ls: document.getElementById('user-fee-ls'),
+          csm: document.getElementById('user-fee-csm'),
+          st: document.getElementById('user-fee-st')
+        };
+        const loadFeesToUi = () => {
+          const f = getUserVenueFeesV51();
+          if (feeInputs.cm) feeInputs.cm.value = (f['CSGOMARKET (CSGTM)'] * 100).toFixed(1);
+          if (feeInputs.ls) feeInputs.ls.value = (f['Lis-Skins'] * 100).toFixed(1);
+          if (feeInputs.csm) feeInputs.csm.value = (f['CS.MONEY'] * 100).toFixed(1);
+          if (feeInputs.st) feeInputs.st.value = (f['Steam'] * 100).toFixed(2);
+        };
+        const saveFeesFromUi = () => {
+          const payload = {
+            cm: parseFloat(feeInputs.cm?.value) || 5.0,
+            ls: parseFloat(feeInputs.ls?.value) || 7.0,
+            csm: parseFloat(feeInputs.csm?.value) || 7.0,
+            st: parseFloat(feeInputs.st?.value) || 13.04
+          };
+          try { localStorage.setItem('mva_user_venue_fees_v1', JSON.stringify(payload)); } catch (_) {}
+          renderDeals();
+          if (typeof renderSellNowBannerV5 === 'function') renderSellNowBannerV5();
+        };
+        loadFeesToUi();
+        Object.values(feeInputs).forEach(el => { if (el) el.addEventListener('change', saveFeesFromUi); });
+        const resetFeesBtn = document.getElementById('btn-reset-user-fees');
+        if (resetFeesBtn) {
+          resetFeesBtn.addEventListener('click', () => {
+            try { localStorage.removeItem('mva_user_venue_fees_v1'); } catch (_) {}
+            loadFeesToUi();
+            renderDeals();
+            if (typeof renderSellNowBannerV5 === 'function') renderSellNowBannerV5();
+          });
+        }
+
+        // Mobile Pull-to-Refresh
+        let ptrStartY = 0;
+        let ptrActive = false;
+        const ptrBar = document.getElementById('v51-ptr-bar');
+        window.addEventListener('touchstart', (e) => {
+          if (window.scrollY <= 2 && e.touches && e.touches.length === 1) {
+            ptrStartY = e.touches[0].clientY;
+            ptrActive = true;
+          }
+        }, { passive: true });
+        window.addEventListener('touchend', (e) => {
+          if (!ptrActive) return;
+          ptrActive = false;
+          const endY = (e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0].clientY : ptrStartY;
+          if (endY - ptrStartY > 85 && window.scrollY <= 2) {
+            hapticTapV51(20);
+            if (ptrBar) ptrBar.classList.remove('hidden');
+            const syncBtn = document.getElementById('btn-sync-online');
+            if (syncBtn) syncBtn.click();
+            setTimeout(() => { if (ptrBar) ptrBar.classList.add('hidden'); }, 1800);
+          }
+        }, { passive: true });
+
+        // Snapshot prices & FX signal
+        snapshotPricesForDropDiffV51();
+        updateFxSignalV51();
+        setInterval(updateFxSignalV51, 5000);
+
+        // Register lightweight offline Service Worker on HTTPS (GitHub Pages PWA)
+        try {
+          if ('serviceWorker' in navigator && location.protocol === 'https:') {
+            navigator.serviceWorker.register('./sw.js').catch(() => {});
+          }
+        } catch (_) {}
+      }
+
+      setTimeout(initV510ExecutionUpgrade, 200);
+
 
 
     })();
